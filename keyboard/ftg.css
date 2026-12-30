@@ -36,6 +36,9 @@ gc-ftg .ftg-replay {
 }
 gc-ftg .ftg-replay:hover, gc-ftg .ftg-replay:focus-visible { border-color: var(--trail); }
 .ftg-beat { display: inline-flex; flex-wrap: wrap; align-items: center; max-width: 100%; gap: .24em; }
+.ftg-chord { display: inline-flex; align-items: center; gap: .2em; max-width: 100%; }
+.ftg-chord:has(.ftg-hit:nth-of-type(10)) { font-size: .82em; }
+.ftg-paren { color: var(--legend); font: 400 2.35em/1 sans-serif; padding-bottom: .08em; }
 gc-ftg .ftg-pad {
   width: 3.55em;
   height: 3.55em;

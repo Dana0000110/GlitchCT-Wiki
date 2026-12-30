@@ -94,11 +94,35 @@
     return result;
   }
 
-  const point = key => {
-    if (key === '5') return [32,32];
-    const angle = (ring.indexOf(key)-2)*Math.PI/4;
-    return [32+24*Math.cos(angle),32+24*Math.sin(angle)];
-  };
+  // Only consecutive steps in the same direction along the rim make a
+  // sweep. The 2→3 in 236 is curved, while the one in 623 is horizontal.
+  function geometry(keys) {
+    const turns = [...keys].map((key,i) => i ? sweep(keys[i-1],key) : 0);
+    const arcs = turns.map((turn,i) =>
+      turn === turns[i-1] || turn === turns[i+1] ? turn : 0);
+    if (arcs.some(Boolean)) {
+      return [...keys].map((key,i) => {
+        if (key === '5') return { x:32, y:32, arc:0 };
+        const angle = (ring.indexOf(key)-2)*Math.PI/4;
+        return { x:32+24*Math.cos(angle), y:32+24*Math.sin(angle), arc:arcs[i] };
+      });
+    }
+
+    // Straight motions use a square keypad. Centre a Z (including its
+    // mirror and rotations) on the plate, preserving both parallel bars.
+    const cells = [...keys].map(key => ({
+      x:(key-1)%3-1, y:1-Math.floor((key-1)/3)
+    }));
+    const [a,b,end] = cells.slice(-3);
+    const zigzag = /^5+[2468][2468][1379]$/.test(keys) &&
+      a.x+b.x === end.x && a.y+b.y === end.y;
+    const scale = /[1379]/.test(keys) ? 17 : 24;
+    return cells.map(({x,y}) => ({
+      x:32+(zigzag ? (2*x-end.x)*17 : x*scale),
+      y:32+(zigzag ? (2*y-end.y)*14 : y*scale),
+      arc:0
+    }));
+  }
   const coords = (x,y) => [x,y].map(n=>+n.toFixed(3)).join(' ');
 
   // One uninterrupted stroke and one tangent arrowhead, including during
@@ -113,16 +137,18 @@
     const radial = path[0] !== '5' && [across,'5'].some(key =>
       path.includes(path[0]+key) || path.includes(key+path[0]));
     const origin = shared || onRim || radial ? path[0] : '5';
-    const [sx,sy] = point(origin);
+    const keys = path.slice(shared ? 1 : 0);
+    const points = geometry(origin + keys);
+    const {x:sx, y:sy} = points[0];
     const start = svg('circle', { class:'ftg-start', cx:sx, cy:sy, r:3.2 });
     pad.append(rail, trail, start, arrow);
     beat.append(pad);
     const initial = 'M'+coords(sx,sy);
     let prefix = initial;
-    for (let i = shared ? 1 : 0; i < path.length; i++) {
-      const key = path[i], from = path[i-1] || origin;
-      const [x,y] = point(from), [u,v] = point(key);
-      const arc = sweep(from,key), begin = Math.atan2(y-32,x-32);
+    for (let i = 0; i < keys.length; i++) {
+      const key = keys[i], from = keys[i-1] || origin;
+      const {x,y} = points[i], {x:u,y:v,arc} = points[i+1];
+      const begin = Math.atan2(y-32,x-32);
       const before = prefix;
       const draw = (progress = 1) => {
         const angle = begin + arc*progress*Math.PI/4;
@@ -161,12 +187,19 @@
         if (motion) for (const stroke of strokes(motion)) drawStroke(stroke, beat, timeline);
         if (buttons.length) {
           const nodes = [];
+          if (motion) beat.append(el('span', 'ftg-plus', '+'));
+          const chord = buttons.length > 1 ? el('span', 'ftg-chord') : beat;
+          if (chord !== beat) chord.append(el('span', 'ftg-paren', '('));
           for (const label of buttons) {
-            if (nodes.length || motion) beat.append(el('span', 'ftg-plus', '+'));
+            if (nodes.length) chord.append(el('span', 'ftg-plus', '+'));
             const cap = el('span', 'ftg-hit', label);
             cap.dataset.power = label[0];
             nodes.push(cap);
-            beat.append(cap);
+            chord.append(cap);
+          }
+          if (chord !== beat) {
+            chord.append(el('span', 'ftg-paren', ')'));
+            beat.append(chord);
           }
           timeline.push({ nodes, keys:buttons });
         }

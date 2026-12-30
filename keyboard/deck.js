@@ -243,7 +243,7 @@
     $('help').href = '../shortcodes/index.html#'+(arcade?'ftg':'kbd');
     if ($('lang')) $('lang').hash = demo ? 'ftg-720' : arcade ? 'ftg' : 'kbd';
     $('examples').replaceChildren();
-    const presets = arcade ? ['236 LK','623 MP',doubleTurn,'214+LP+LK','5MP > 236 HP','236236 HK','262','66'] :
+    const presets = arcade ? ['236 LK','623 MP','421 MP','LK+LP',doubleTurn,'214+LP+LK','5MP > 236 HP','236236 HK','262','66'] :
       [['ControlLeft','ShiftLeft','KeyK'],['MetaLeft','ShiftLeft','KeyS'],['AltLeft','Tab'],['ControlLeft','KeyK',null,'ControlLeft','KeyC']];
     for (const preset of presets) {
       const button = make('button',arcade ? preset : preset.map(c=>keys.get(c)?.label || ' ').join('+').replace('+ +',' '));
