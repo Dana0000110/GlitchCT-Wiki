@@ -108,18 +108,12 @@
       });
     }
 
-    // Straight motions use a square keypad. Centre a Z (including its
-    // mirror and rotations) on the plate, preserving both parallel bars.
-    const cells = [...keys].map(key => ({
-      x:(key-1)%3-1, y:1-Math.floor((key-1)/3)
-    }));
-    const [a,b,end] = cells.slice(-3);
-    const zigzag = /^5+[2468][2468][1379]$/.test(keys) &&
-      a.x+b.x === end.x && a.y+b.y === end.y;
+    // All straight strokes use the same keypad origin, including mirrored Zs.
+    // Fit the corners inside the gate without moving neutral away from (32,32).
     const scale = /[1379]/.test(keys) ? 17 : 24;
-    return cells.map(({x,y}) => ({
-      x:32+(zigzag ? (2*x-end.x)*17 : x*scale),
-      y:32+(zigzag ? (2*y-end.y)*14 : y*scale),
+    return [...keys].map(key => ({
+      x:32+((key-1)%3-1)*scale,
+      y:32+(1-Math.floor((key-1)/3))*scale,
       arc:0
     }));
   }
@@ -132,13 +126,19 @@
     const rail = svg('circle', { cx:32, cy:32, r:24, class:'ftg-track' });
     const trail = svg('path', { class:'ftg-trail' });
     const arrow = svg('path', { class:'ftg-arrow', d:'M0 0L-12 -7L-10 0L-12 7Z' });
-    // A diameter already passes through the centre. Never double its first half.
-    const across = String(10 - Number(path[0]));
-    const radial = path[0] !== '5' && [across,'5'].some(key =>
-      path.includes(path[0]+key) || path.includes(key+path[0]));
-    const origin = shared || onRim || radial ? path[0] : '5';
+    // Only an uninterrupted continuation inherits the previous pad's endpoint.
+    const origin = shared || onRim ? path[0] : '5';
     const keys = path.slice(shared ? 1 : 0);
     const points = geometry(origin + keys);
+    const compact = points.some(({x,y},i) => {
+      if (!i || points[i].arc) return false;
+      const length = Math.hypot(x-points[i-1].x, y-points[i-1].y);
+      return length > 0 && length < 20;
+    });
+    if (compact) {
+      trail.setAttribute('style', 'stroke-width:3.5');
+      arrow.setAttribute('d', 'M0 0L-7 -4L-6 0L-7 4Z');
+    }
     const {x:sx, y:sy} = points[0];
     const start = svg('circle', { class:'ftg-start', cx:sx, cy:sy, r:3.2 });
     pad.append(rail, trail, start, arrow);

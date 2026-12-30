@@ -153,6 +153,21 @@ print("18 °C")
 
 云散了，木星刚好露出来。</code></pre>
           <p>桌面目录会标出正在读的小节。在窄屏上点正文上方的目录展开，选好小节自动收起，也能按 Esc。代码块有「换行」和「复制」，夜间使用 Monokai，日间使用暖色背景。保留 <code>noClasses = false</code> 让高亮跟随模式切换。</p>
+          <details id="discovery">
+            <summary>按文章搜索与按年份归档</summary>
+            <p>保留首页的 JSON 输出，按 <kbd>Ctrl</kbd> 或 <kbd>⌘</kbd> 加 <kbd>K</kbd> 搜索。标题优先，其次匹配分类、标签、摘要和一小段正文。每篇文章只出现一次。将 <code>searchExcerptLength</code> 设为 <code>0</code> 可关闭正文匹配。</p>
+            <p>归档默认显示封面卡片，切到年表后，当前栏目、分类或标签下的全部公开文章按年份倒序排列，不分页。<code>archivePageSize</code> 只控制归档卡片的每页篇数。想先显示年表，把下面需要的选项合并到站点 <code>hugo.toml</code> 的 <code>[params]</code> 中。首页仍保留卡片。省略每页篇数时沿用 <code>[pagination]</code> 的 <code>pagerSize</code>。</p>
+            <pre><code>archiveView = 'years'  # 默认 'cards'
+homePageSize = 6
+archivePageSize = 24
+searchExcerptLength = 240</code></pre>
+          </details>
+          <details id="post-options">
+            <summary>分享预览、复制链接与配图</summary>
+            <p>将站点的 <code>baseURL</code> 设为正式地址。在文章头写 <code>shareImage = 'sky.jpg'</code> 指定分享图。省略时优先用文章封面，再用站点 <code>[params]</code> 的 <code>shareImage</code>。</p>
+            <p>点文末「复制链接」分享整篇，点小标题旁的 <code>#</code> 分享段落。文章头可用 <code>copyLink = false</code>、<code>headingLinks = false</code> 和 <code>toc = false</code> 分别关闭文末按钮、标题链接和目录。</p>
+            <p>普通 Markdown 图片与 <a href="shortcodes/index.html#image">image 短代码</a> 默认懒加载。页面包与 <code>assets/</code> 的本地位图可生成多种宽度，SVG 保持矢量。在站点 <code>[params]</code> 设置 <code>responsiveImages = false</code> 可关闭多尺寸生成。首屏插图可给 <code>image</code> 加 <code>loading="eager"</code>。</p>
+          </details>
           <details><summary>使用公式与短代码</summary>
             <p>如需数学公式，在站点配置末尾添加以下选项。行内公式用一对美元符号，独立公式用两对。Hugo 会输出 MathML。</p>
             <pre><code>[markup.goldmark.extensions.passthrough]
@@ -226,6 +241,12 @@ print("18 °C")
             <summary>如何只让知道链接的人找到文章？</summary>
             <p>在 Markdown 文件头的顶层加入 <code>hidden = true</code>。如果使用 YAML，写成 <code>hidden: true</code>。删除该行或改为 <code>false</code> 即可恢复展示。</p>
             <p>正式构建仍会生成详情页，主题会将它从列表、分类、标签、搜索、Fore 推荐、前后篇、RSS 和站点地图中排除，并添加 <code>noindex, nofollow</code>。草稿参数 <code>draft</code> 独立生效。手写链接仍可访问，私密内容请另设访问权限。</p>
+            <p>只想从某一处移除文章？下面三项可以组合使用，<code>hidden = true</code> 始终优先。</p>
+            <ul>
+              <li><code>hiddenFromHomePage = true</code>　从首页移除，归档仍可见。</li>
+              <li><code>hiddenFromSearch = true</code>　从站内搜索移除。</li>
+              <li><code>hiddenFromSearchEngines = true</code>　添加 <code>noindex</code> 并移出站点地图，站内仍可搜索。</li>
+            </ul>
           </details>
         </section>
         <section id="examples">
@@ -240,7 +261,9 @@ print("18 °C")
             <li><a href="shortcodes/index.html#music">音频与视频</a>　music、bilibili、youtube</li>
             <li><a href="shortcodes/index.html#kbd">键盘快捷键</a>　<kbd>Ctrl</kbd>+<kbd class="keycap key-modifier" data-key="shift" title="Shift"><span class="key-name">Shift</span><svg class="key-icon" aria-hidden="true" focusable="false" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 1.5 2.5 9H7v5h6V9h4.5Z"/></svg></kbd>+<kbd>K</kbd></li>
             <li><a href="keyboard/index.html">组合键录入</a>　<a href="keyboard/index.html#ftg">街机指令编辑器</a>　<a href="shortcodes/index.html#ftg">FTG</a></li>
-            <li><a href="shortcodes/index.html#ruby">文字与交互</a>　ruby、typeit、raw、<a href="shortcodes/index.html#script">script</a></li>
+            <li><a href="shortcodes/index.html#ruby">文字与交互</a>　ruby、<a href="shortcodes/index.html#typeit">逐字打出、纠错与换句</a>、<a href="shortcodes/index.html#raw">折叠纸条</a>、<a href="shortcodes/index.html#script">用 script 插入 JavaScript</a>。点击代码栏可以折叠或展开。围栏语言名后加 <code>{collapsed=true}</code> 可让单段代码默认收起。</li>
+            <li><a href="shortcodes/index.html#tabs">选项卡</a>　用 <code>tabs</code> 和 <code>tab</code> 切换多种做法。<a href="shortcodes/index.html#steps">步骤</a> 用 <code>steps</code> 和 <code>step</code> 自动编号。</li>
+            <li><a href="shortcodes/index.html#alerts">引用提示</a>　用 <code>&gt; [!NOTE]</code> 写日夜横幅。<a href="shortcodes/index.html#mermaid">Mermaid 流程图</a> 按需加载，配色随日夜切换。设 <code>mermaid = false</code> 可只显示源码。</li>
           </ul>
         </section>
         <section id="bar">

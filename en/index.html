@@ -151,6 +151,21 @@ print("18 °C")
 
 The clouds cleared just in time to see Jupiter.</code></pre>
           <p>On desktop, the contents panel highlights your current section. On smaller screens, open the outline above the article. Choose a heading or press Esc to close it. Code blocks have Wrap and Copy buttons. The theme uses Monokai at night and a warm palette by day. Keep <code>noClasses = false</code> so the highlighting follows the theme.</p>
+          <details id="discovery">
+            <summary>Search posts and browse by year</summary>
+            <p>Keep JSON in the home page outputs. Press <kbd>Ctrl</kbd> + <kbd>K</kbd> or <kbd>⌘</kbd> + <kbd>K</kbd> to search. Titles rank first, followed by categories and tags, summaries, and short excerpts. Each post appears once. Set <code>searchExcerptLength</code> to <code>0</code> to skip excerpts.</p>
+            <p>The yearly view lists every public post in the current section, category or tag on one page, newest first. <code>archivePageSize</code> applies only to archive cards. To start with the yearly view, add the settings you need under <code>[params]</code> in your site’s <code>hugo.toml</code>. The home page keeps its cards. If you omit a page size, the theme uses <code>pagerSize</code> from <code>[pagination]</code>.</p>
+            <pre><code>archiveView = 'years'  # Defaults to 'cards'
+homePageSize = 6
+archivePageSize = 24
+searchExcerptLength = 240</code></pre>
+          </details>
+          <details id="post-options">
+            <summary>Sharing, copying links and loading images</summary>
+            <p>Set <code>baseURL</code> to your live site address. Add <code>shareImage = 'sky.jpg'</code> to a post’s front matter to choose its preview image. Otherwise the theme uses the cover, then the site’s <code>shareImage</code> under <code>[params]</code>.</p>
+            <p>Use Copy link at the end of a post to share it, or choose <code>#</code> beside a heading to link to that section. Set <code>copyLink = false</code>, <code>headingLinks = false</code> or <code>toc = false</code> in the front matter to hide the button, heading links or contents panel independently.</p>
+            <p>Markdown images and the <a href="shortcodes/index.html#image">image shortcode</a> load lazily by default. The theme can generate multiple widths for local bitmaps in page bundles or <code>assets/</code>. SVGs stay vector. Set <code>responsiveImages = false</code> under <code>[params]</code> to disable resizing. For an image at the top of a page, add <code>loading="eager"</code> to the shortcode.</p>
+          </details>
           <details><summary>Math and shortcodes</summary>
             <p>For math, add the following settings at the end of your site configuration. Use one dollar sign on each side for inline math and two for display equations. Hugo renders the result as MathML.</p>
             <pre><code>[markup.goldmark.extensions.passthrough]
@@ -224,6 +239,12 @@ The **last drink** of the night.
             <summary>How can I leave a post unlisted?</summary>
             <p>Add <code>hidden = true</code> at the top level of the Markdown front matter. For YAML, use <code>hidden: true</code>. Remove the line or set the value to <code>false</code> to list the post again.</p>
             <p>Hugo still builds the page. The theme excludes it from lists, categories, tags, search, Fore’s recommendations, adjacent posts, RSS and the sitemap, and adds <code>noindex, nofollow</code>. The <code>draft</code> setting works independently. Anyone with the link can still visit the page. Use access controls for private material.</p>
+            <p>To hide a post in specific places, combine any of the settings below. <code>hidden = true</code> takes precedence.</p>
+            <ul>
+              <li><code>hiddenFromHomePage = true</code> leaves the post in the archive but removes it from the home page.</li>
+              <li><code>hiddenFromSearch = true</code> excludes it from site search.</li>
+              <li><code>hiddenFromSearchEngines = true</code> adds <code>noindex</code> and excludes it from the sitemap. Site search still finds it.</li>
+            </ul>
           </details>
         </section>
         <section id="examples">
@@ -238,7 +259,9 @@ The **last drink** of the night.
             <li><a href="shortcodes/index.html#music">Audio and video</a> · music, bilibili, youtube</li>
             <li><a href="shortcodes/index.html#kbd">Keyboard shortcuts</a>　<kbd>Ctrl</kbd>+<kbd class="keycap key-modifier" data-key="shift" title="Shift"><span class="key-name">Shift</span><svg class="key-icon" aria-hidden="true" focusable="false" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 1.5 2.5 9H7v5h6V9h4.5Z"/></svg></kbd>+<kbd>K</kbd></li>
             <li><a href="keyboard/index.html">Keyboard recorder</a>　<a href="keyboard/index.html#ftg">Arcade input editor</a>　<a href="shortcodes/index.html#ftg">FTG</a></li>
-            <li><a href="shortcodes/index.html#ruby">Text and interaction</a> · ruby, typeit, raw, <a href="shortcodes/index.html#script">script</a></li>
+            <li><a href="shortcodes/index.html#ruby">Text and interaction</a> · ruby, <a href="shortcodes/index.html#typeit">typing, corrections and erasing</a>, <a href="shortcodes/index.html#raw">folded notes</a>, <a href="shortcodes/index.html#script">insert JavaScript with script</a>. Select the code bar to fold or expand it. Add <code>{collapsed=true}</code> after the language to start folded.</li>
+            <li><a href="shortcodes/index.html#tabs">Tabs</a> · Use <code>tabs</code> and <code>tab</code> for alternatives. Use <code>steps</code> and <code>step</code> for <a href="shortcodes/index.html#steps">numbered instructions</a>.</li>
+            <li><a href="shortcodes/index.html#alerts">Markdown alerts</a> · Start a callout with <code>&gt; [!NOTE]</code>. <a href="shortcodes/index.html#mermaid">Mermaid diagrams</a> load on demand and follow the day and night palettes. Set <code>mermaid = false</code> to show only the source.</li>
           </ul>
         </section>
         <section id="bar">
