@@ -62,7 +62,7 @@
   row(5.5,0,[['ControlLeft','Ctrl',5],['MetaLeft','Win',5],['AltLeft','Alt',5],['Space','Space',25],
     ['AltRight','Alt',5],['MetaRight','Win',5],['ContextMenu','Menu',5,1,'☰'],['ControlRight','Ctrl',5]]);
   row(1.5,62,[['Insert','Insert',4,1,'Ins'],'Home',['PageUp','Page Up',4,1,'PgUp']]);
-  row(2.5,62,[['Delete','Delete'],'End',['PageDown','Page Down',4,1,'PgDn']]);
+  row(2.5,62,[['Delete','Delete',4,1,'Del'],'End',['PageDown','Page Down',4,1,'PgDn']]);
   row(4.5,66,[['ArrowUp','↑']]);
   row(5.5,62,[['ArrowLeft','←'],['ArrowDown','↓'],['ArrowRight','→']]);
   row(1.5,76,[['NumLock','Num Lock',4,1,'Num'],['NumpadDivide','NumDiv',4,1,'/'],

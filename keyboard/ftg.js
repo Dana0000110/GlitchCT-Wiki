@@ -1,8 +1,6 @@
 // The article and the Wiki editor use the same renderer. The source is plain text.
 (() => {
   if (!window.customElements || customElements.get('gc-ftg')) return;
-  const arrows = '·↙↓↘←•→↖↑↗';
-  const xy = [null, [14,50], [32,57], [50,50], [7,32], [32,32], [57,32], [14,14], [32,7], [50,14]];
   const ring = '89632147';
   function parse(source) {
     const text = source.toUpperCase().trim().replace(/\s*\+\s*/g, '+');
@@ -51,101 +49,97 @@
     for (const [key,value] of Object.entries(attrs)) node.setAttribute(key, value);
     return node;
   };
-  // Put a head on each edge, clear of the stick and the starting point.
-  // At the midpoint of both a circular arc and a symmetric quadratic the
-  // tangent is parallel to the chord. No SVG marker IDs need to be shared.
-  function directedEdge(from, to, reverse) {
-    const [x,y] = xy[from], [u,v] = xy[to];
-    const dx = u-x, dy = v-y, length = Math.hypot(dx,dy);
-    let mx = (x+u)/2, my = (y+v)/2, angle = Math.atan2(dy,dx);
-    let path = 'M' + x + ' ' + y;
-    if (!length) {
-      // A repeated position is a self-loop, not a trip through neutral.
-      const inward = from === '5' ? -Math.PI/2 : Math.atan2(32-y,32-x);
-      mx = x + 16*Math.cos(inward);
-      my = y + 16*Math.sin(inward);
-      angle = inward + Math.PI/2;
-      path += 'A8 8 0 0 1 ' + mx + ' ' + my + 'A8 8 0 0 1 ';
-    } else {
-      const delta = (ring.indexOf(to) - ring.indexOf(from) + 8) % 8;
-      let offset = 0;
-      if (reverse) {
-        // Opposite directions take separate lanes, including immediate returns.
-        offset = 5;
-        path += 'Q' + (mx-2*offset*dy/length) + ' ' + (my+2*offset*dx/length) + ' ';
-      } else if (from !== '5' && to !== '5' && (delta === 1 || delta === 7)) {
-        offset = (delta === 1 ? -1 : 1) * (25 - Math.sqrt(625 - length*length/4));
-        path += 'A25 25 0 0 ' + (delta === 1 ? 1 : 0) + ' ';
-      } else path += 'L';
-      mx -= offset*dy/length;
-      my += offset*dx/length;
-    }
-    const edge = svg('g', { class:'ftg-edge', 'data-from':from, 'data-to':to });
-    edge.append(
-      svg('path', { class:'ftg-trail', d:path + u + ' ' + v }),
-      svg('path', { class:'ftg-arrow', d:'M-5 -6L5 0L-5 6L-3 0Z',
-        transform:'translate(' + mx + ' ' + my + ') rotate(' + angle*180/Math.PI + ')' })
-    );
-    return edge;
+  // A stroke owns its edges. A turn or a reversal shares its boundary
+  // position with the next stroke, but that key is replayed only once.
+  function sweep(a, b) {
+    if (a === '5' || b === '5') return 0;
+    const distance = (ring.indexOf(b) - ring.indexOf(a) + 8) % 8;
+    return distance === 1 ? 1 : distance === 7 ? -1 : 0;
   }
-  // Fold only complete, uninterrupted turns. Returning to the first direction
-  // ends one lap and starts the next without a second press at the seam.
-  function rotation(motion) {
-    const laps = (motion.length-1)/8;
-    if (!laps || !Number.isInteger(laps) || motion.includes('5')) return;
-    const start = ring.indexOf(motion[0]);
-    for (const sign of [1,-1]) {
-      const cycle = Array.from({length:8}, (_,i)=>ring[(start+sign*i+8)%8]).join('');
-      if (cycle.repeat(laps) + cycle[0] === motion) return { laps, clockwise:sign === 1 };
+  function strokes(motion) {
+    const result = [];
+    let start = 0, shared = false, winding = 0, onRim = false;
+    const edges = new Set();
+    const finish = (end, carry) => {
+      result.push({ path:motion.slice(start, end), shared, onRim });
+      onRim = Math.abs(winding) === 8 && motion[end] === motion[end-1];
+      start = end - Number(carry);
+      shared = carry;
+      edges.clear();
+      winding = 0;
+    };
+    for (let i = 1; i < motion.length; i++) {
+      const a = motion[i-1], b = motion[i];
+      if (a === b) {
+        finish(i, false);
+        continue;
+      }
+      const arc = sweep(a,b);
+      const diameter = a !== '5' && b !== '5' && Number(a)+Number(b) === 10;
+      // A line across the whole gate also uses both halves through neutral.
+      const spans = diameter ? [a+'5', '5'+b] : [a+b];
+      const overlap = spans.some(([p,q])=>edges.has(p+q) || edges.has(q+p));
+      if (Math.abs(winding) === 8 || overlap) {
+        finish(i, true);
+      } else if (Math.abs(winding+arc) !== 8 && edges.has(b+motion[i+1])) {
+        // A repeated phrase (e.g. 236 236) starts again, without a false
+        // diagonal connecting the end of the first sweep to the next.
+        finish(i, false);
+        continue;
+      }
+      for (const span of spans) edges.add(span);
+      winding = arc ? winding+arc : 0;
     }
+    finish(motion.length, false);
+    return result;
   }
-  function gate(motion, beat, timeline) {
+
+  const point = key => {
+    if (key === '5') return [32,32];
+    const angle = (ring.indexOf(key)-2)*Math.PI/4;
+    return [32+24*Math.cos(angle),32+24*Math.sin(angle)];
+  };
+  const coords = (x,y) => [x,y].map(n=>+n.toFixed(3)).join(' ');
+
+  // One uninterrupted stroke and one tangent arrowhead, including during
+  // playback. The neutral lead-in is geometry, never a synthetic keystroke.
+  function drawStroke({path,shared,onRim}, beat, timeline) {
     const pad = svg('svg', { viewBox:'-3 -3 70 70', class:'ftg-pad', 'aria-hidden':'true' });
-    pad.append(svg('circle', { cx:32, cy:32, r:25, class:'ftg-track' }));
-    for (const [x,y] of xy.slice(1)) pad.append(svg('circle', { cx:x, cy:y, r:2, class:'ftg-notch' }));
-    const edges = new Map(), routes = svg('g', { class:'ftg-routes' });
-    const [sx,sy] = xy[motion[0]];
-    const start = svg('circle', { class:'ftg-start', cx:sx, cy:sy, r:4 });
-    const tip = svg('circle', { class:'ftg-tip', r:4.5 });
-    pad.append(routes, start, tip);
+    const rail = svg('circle', { cx:32, cy:32, r:24, class:'ftg-track' });
+    const trail = svg('path', { class:'ftg-trail' });
+    const arrow = svg('path', { class:'ftg-arrow', d:'M0 0L-12 -7L-10 0L-12 7Z' });
+    // A diameter already passes through the centre. Never double its first half.
+    const across = String(10 - Number(path[0]));
+    const radial = path[0] !== '5' && [across,'5'].some(key =>
+      path.includes(path[0]+key) || path.includes(key+path[0]));
+    const origin = shared || onRim || radial ? path[0] : '5';
+    const [sx,sy] = point(origin);
+    const start = svg('circle', { class:'ftg-start', cx:sx, cy:sy, r:3.2 });
+    pad.append(rail, trail, start, arrow);
     beat.append(pad);
-    const strip = el('span', 'ftg-strip');
-    const turn = rotation(motion);
-    let counter;
-    if (turn) {
-      counter = svg('text', { x:32, y:37, 'text-anchor':'middle', class:'ftg-lap', 'data-total':'×'+turn.laps });
-      pad.append(counter);
-      const info = el('span', 'ftg-turn');
-      const heading = el('span', 'ftg-degrees', (turn.clockwise ? '↻ ' : '↺ ') + (turn.laps*360) + '°');
-      info.append(heading, strip);
-      beat.append(info);
-    } else beat.append(strip);
-    for (let i = 0; i < motion.length; i++) {
-      const key = motion[i], prev = motion[i-1];
-      if (prev && !edges.has(prev+key)) {
-        edges.set(prev+key, directedEdge(prev, key, motion.includes(key+prev)));
-      }
-      const position = turn && i ? (i-1)%8+1 : i;
-      let dir = strip.children[position];
-      if (!dir) {
-        dir = el('span', 'ftg-direction', turn ? key : arrows[key]);
-        if (!turn) dir.append(el('small', '', key));
-        strip.append(dir);
-      }
-      const draw = playing => {
-        if (turn) {
-          const lap = Math.max(1, Math.ceil(i/8));
-          counter.textContent = playing ? lap + '/' + turn.laps : counter.dataset.total;
-          if (position === 1) routes.replaceChildren();
-        }
-        if (prev) routes.append(edges.get(prev+key));
-        else routes.replaceChildren();
-        start.setAttribute('r', i && motion[0] === key ? 7.5 : 4);
-        tip.setAttribute('cx', xy[key][0]);
-        tip.setAttribute('cy', xy[key][1]);
+    const initial = 'M'+coords(sx,sy);
+    let prefix = initial;
+    for (let i = shared ? 1 : 0; i < path.length; i++) {
+      const key = path[i], from = path[i-1] || origin;
+      const [x,y] = point(from), [u,v] = point(key);
+      const arc = sweep(from,key), begin = Math.atan2(y-32,x-32);
+      const before = prefix;
+      const draw = (progress = 1) => {
+        const angle = begin + arc*progress*Math.PI/4;
+        const px = arc ? 32+24*Math.cos(angle) : x+(u-x)*progress;
+        const py = arc ? 32+24*Math.sin(angle) : y+(v-y)*progress;
+        const tangent = arc ? angle + arc*(Math.PI/2-.2) : Math.atan2(v-y,u-x);
+        const command = arc ? 'A24 24 0 0 '+Number(arc>0)+' ' : 'L';
+        const d = from === key ? before : before+command+coords(px,py);
+        // Grow the head only once. Intermediate waypoints must not make it blink.
+        const size = before === initial ? Math.min(1, Math.hypot(px-x,py-y)/11) : 1;
+        trail.setAttribute('d', d);
+        arrow.setAttribute('transform', 'translate('+coords(px,py)+') rotate('+tangent*180/Math.PI+') scale('+size+')');
+        start.setAttribute('visibility', origin === key && i > 0 && progress > .65 ? 'hidden' : 'visible');
+        return d;
       };
-      draw();
-      timeline.push({ nodes:[dir], draw, keys:[key] });
+      prefix = draw();
+      timeline.push({ nodes:[pad], draw, keys:[key] });
     }
   }
 
@@ -164,7 +158,7 @@
       for (const { motion, buttons } of groups) {
         if (timeline.length) replay.append(el('span', 'ftg-next', '›'));
         const beat = el('span', 'ftg-beat');
-        if (motion) gate(motion, beat, timeline);
+        if (motion) for (const stroke of strokes(motion)) drawStroke(stroke, beat, timeline);
         if (buttons.length) {
           const nodes = [];
           for (const label of buttons) {
@@ -182,11 +176,13 @@
       this.replaceChildren(replay);
       let active = [];
       const frame = keys => this.dispatchEvent(new CustomEvent('glitchct:ftg-frame', {detail:keys}));
+      const pads = [...replay.querySelectorAll('.ftg-pad')];
       const reset = () => {
         clearTimeout(this.timer);
+        if (this.animation != null) window.cancelAnimationFrame(this.animation);
         active.forEach(node => node.classList.remove('is-hit'));
+        pads.forEach(node => node.classList.remove('is-pending'));
         replay.classList.remove('is-playing');
-        for (const lap of replay.querySelectorAll('.ftg-lap')) lap.textContent = lap.dataset.total;
         frame([]);
       };
       this.stop = () => {
@@ -202,15 +198,31 @@
           return;
         }
         replay.classList.add('is-playing');
+        pads.forEach(node => node.classList.add('is-pending'));
         const advance = index => {
           active.forEach(node => node.classList.remove('is-hit'));
           const action = timeline[index];
           if (!action) return reset();
-          action.draw?.(true);
-          frame(action.keys);
           active = action.nodes;
-          active.forEach(node => node.classList.add('is-hit'));
-          this.timer = setTimeout(() => advance(index + 1), action.draw ? 235 : 380);
+          active.forEach(node => {
+            node.classList.remove('is-pending');
+            node.classList.add('is-hit');
+          });
+          frame(action.keys);
+          const ms = action.draw ? 165 : 380;
+          if (action.draw && window.requestAnimationFrame) {
+            const started = performance.now();
+            const tick = now => {
+              const fraction = Math.max(0, Math.min(1,(now-started)/ms));
+              action.draw(fraction);
+              if (fraction < 1) this.animation = window.requestAnimationFrame(tick);
+              else advance(index+1);
+            };
+            tick(started);
+          } else {
+            action.draw?.();
+            this.timer = setTimeout(() => advance(index+1), ms);
+          }
         };
         advance(0);
       });
