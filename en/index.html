@@ -33,29 +33,45 @@
       <div class="pages">
         <section id="install">
           <h2>Install and preview</h2>
-          <p>The theme source is currently private. If you have a copy, extract it into <code>themes/GlitchCT/</code> in your site and check that it contains <code>layouts/</code>. These examples were tested with Hugo Extended 0.165.0.</p>
-          <p>Merge the following settings into <code>hugo.toml</code> at the <strong>site root</strong>. Keep your existing content directories and domain. Declare each table only once.</p>
-          <pre><code>baseURL = 'https://example.org/'
-title = 'Star Trails'
-theme = 'GlitchCT'
-locale = 'en'
-hasCJKLanguage = false
-mainSections = ['posts']
-
-[outputs]
+          <p>GlitchCT is a Hugo theme. Install it in <code>themes/GlitchCT/</code> and enable it in <strong>your site’s own configuration</strong>. Keep your domain, posts and settings. If you are starting from scratch, create a site with <code>hugo new site my-blog</code>.</p>
+          <h3>1 · Add the theme directory</h3>
+          <p>The theme source is currently private. If you have a copy, name the extracted directory <code>GlitchCT</code>. Check that <code>layouts/</code> sits directly inside it. Match the capitalization in your configuration.</p>
+          <pre><code>my-blog/
+├── hugo.toml              # Your site settings
+├── content/               # Your posts
+├── assets/                # Custom images and styles
+└── themes/
+    └── GlitchCT/          # Update only this directory
+        ├── layouts/
+        ├── assets/
+        ├── static/
+        └── exampleSite/   # Separate demo site</code></pre>
+          <h3>2 · Enable GlitchCT in your site</h3>
+          <p>Open <code>my-blog/hugo.toml</code>. Add this line before the first <code>[table]</code> heading. If <code>theme</code> already exists, change its value. For a split configuration, use your existing main configuration file.</p>
+          <pre><code>theme = "GlitchCT"</code></pre>
+          <p>Run <code>hugo server</code> from <code>my-blog/</code> and open the URL in the terminal. On a new site, write <a href="#writing">your first post</a>. Demo posts stay out of your blog. These steps were tested with Hugo Extended 0.165.0.</p>
+          <details><summary>Optional · Enable search, syntax colors and widgets</summary>
+            <p>Merge the options you want into your site configuration. If a table already exists, add just the missing fields. For search, add <code>JSON</code> to your existing home output formats and keep the other formats. Set <code>noClasses = false</code> for syntax colors that follow day and night mode.</p>
+            <pre><code>[outputs]
   home = ['HTML', 'RSS', 'JSON']
+
+[markup.highlight]
+  noClasses = false
+  lineNos = true
 
 [params]
   defaultMode = 'night'
   enableCRT = false
   enableMixer = true
   enableCat = true
-  enableJukebox = true
-
-[markup.highlight]
-  noClasses = false
-  lineNos = true</code></pre>
-          <p>Write <a href="#writing">your first post</a>, run <code>hugo server</code> and open the URL shown in your terminal. To preview the sample site, run the same command in the theme root. The demo reads <code>exampleSite/content/</code>. Your site continues to use <code>content/</code>.</p>
+  enableJukebox = true</code></pre>
+          </details>
+          <h3>3 · Update the theme and keep your settings</h3>
+          <p>Replace only <code>themes/GlitchCT/</code> or update its Git submodule. Never overwrite your site’s configuration with a <code>hugo.toml</code> from the theme or demo. Keep your custom CSS in your site’s <code>assets/css/glitchct-custom.css</code>. Back up and move any edits you made inside the theme before updating.</p>
+          <details><summary>Just want to preview the demo?</summary>
+            <p>Run the command below from <code>themes/GlitchCT/</code>. The demo uses its own <code>exampleSite/hugo.toml</code> and <code>exampleSite/content/</code> and leaves your blog untouched.</p>
+            <pre><code>hugo server --source exampleSite --themesDir ../..</code></pre>
+          </details>
         </section>
         <section id="custom">
           <h2>Site identity and scenes</h2>
