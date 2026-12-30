@@ -38,8 +38,9 @@ gc-ftg .ftg-replay:hover, gc-ftg .ftg-replay:focus-visible { border-color: var(-
 .ftg-beat, .ftg-strip { display: inline-flex; flex-wrap: wrap; align-items: center; max-width: 100%; gap: .24em; }
 .ftg-strip { gap: .1em; }
 gc-ftg .ftg-pad {
-  width: 3.3em;
-  height: 3.3em;
+  width: 4em;
+  height: 4em;
+  flex: none;
   background: var(--gate);
   border: 1px solid var(--line);
   border-radius: 50%;
@@ -47,8 +48,20 @@ gc-ftg .ftg-pad {
 }
 .ftg-track, .ftg-trail { fill: none; stroke: var(--line); stroke-width: 1.5; }
 .ftg-notch { fill: var(--line); }
-.ftg-trail { stroke: var(--trail); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.ftg-trail { stroke: var(--trail); stroke-width: 3; stroke-linecap: round; }
+.ftg-arrow { fill: var(--trail); stroke: var(--gate); stroke-width: 2; paint-order: stroke; stroke-linejoin: round; }
+.ftg-start { fill: var(--gate); stroke: var(--trail); stroke-width: 2.5; }
 .ftg-tip { fill: var(--ball); stroke: var(--legend); stroke-width: 1.5; }
+.ftg-lap { fill: var(--legend); font: 800 14px var(--mono, monospace); }
+.ftg-turn { display: inline-grid; justify-items: center; gap: .18em; margin: 0 .16em; }
+.ftg-degrees { font: bold 1.12em/1.15 var(--mono, monospace); color: var(--trail); }
+.ftg-turn .ftg-strip { flex-wrap: nowrap; gap: 0; }
+.ftg-turn .ftg-direction {
+  display: inline-block;
+  color: var(--legend);
+  min-width: .86em;
+  font: 700 .94em/1.25 var(--mono, monospace);
+}
 .ftg-direction {
   display: inline-grid;
   min-width: 1em;
@@ -79,6 +92,7 @@ gc-ftg .ftg-pad {
 .ftg-next { font: 1.6em/1 var(--mono); }
 .ftg-play { color: var(--ball); font-size: .76em; margin-left: .35em; }
 .ftg-direction.is-hit { color: var(--ball); background: var(--gate); border-radius: .2em; }
+.ftg-turn .is-hit { background: var(--ball); color: var(--gate); }
 .ftg-hit.is-hit { transform: translateY(2px); box-shadow: 0 1px var(--side), 0 0 .55em var(--cap); }
 @media (prefers-reduced-motion: reduce) {
   .ftg-hit.is-hit { transform: none; }

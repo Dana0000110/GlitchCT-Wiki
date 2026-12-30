@@ -227,9 +227,12 @@
     $('status').textContent = active ? t('录入中','Recording') : t('输入预览','Preview');
     if (active) $('record').blur();
   }
-  function switchMode(toArcade) {
+  const doubleTurn = '63214789632147896 HP';
+  const loadMove = move => commit(move.match(/[1-9]|[LMH][PK]| > |[ +]/g));
+  function switchMode() {
     record(false);
-    arcade = toArcade;
+    const demo = location.hash === '#ftg-720';
+    arcade = demo || location.hash === '#ftg';
     $('keyboard').setAttribute('aria-pressed',String(!arcade));
     $('arcade').setAttribute('aria-pressed',String(arcade));
     $('computer').hidden = arcade;
@@ -238,14 +241,18 @@
       ? t('拖动摇杆或点击按键。开始录入后可按 1–9 和 U I O / J K L。点预览联动重放。','Drag the stick, click the controls or record 1–9 and U I O / J K L. Click the preview to replay.')
       : t('按实体键查看联动。开始录入后按住组合键，松开后可重录。点击键帽可增删按键。','Press physical keys to light them up. Record one chord at a time. Click keycaps to add or remove keys.');
     $('help').href = '../shortcodes/index.html#'+(arcade?'ftg':'kbd');
-    if ($('lang')) $('lang').hash = arcade ? 'ftg' : 'kbd';
+    if ($('lang')) $('lang').hash = demo ? 'ftg-720' : arcade ? 'ftg' : 'kbd';
     $('examples').replaceChildren();
-    const presets = arcade ? ['236 LK','623 MP','214+LP+LK','5MP > 236 HP','236236 HK'] :
+    const presets = arcade ? ['236 LK','623 MP',doubleTurn,'214+LP+LK','5MP > 236 HP','236236 HK','262','66'] :
       [['ControlLeft','ShiftLeft','KeyK'],['MetaLeft','ShiftLeft','KeyS'],['AltLeft','Tab'],['ControlLeft','KeyK',null,'ControlLeft','KeyC']];
     for (const preset of presets) {
       const button = make('button',arcade ? preset : preset.map(c=>keys.get(c)?.label || ' ').join('+').replace('+ +',' '));
+      if (preset === doubleTurn) {
+        button.textContent = t('桑吉尔夫 720°','Zangief 720°');
+        button.title = preset;
+      }
       button.onclick = () => {
-        if (arcade) commit(preset.match(/[1-9]|[LMH][PK]| > |[ +]/g));
+        if (arcade) loadMove(preset);
         else {
           const groups = [[]];
           for (const code of preset) code ? groups.at(-1).push(code) : groups.push([]);
@@ -254,11 +261,12 @@
       };
       $('examples').append(button);
     }
-    render();
+    if (demo && notation() !== doubleTurn) loadMove(doubleTurn);
+    else render();
   }
   $('keyboard').onclick = () => { location.hash = 'kbd'; };
   $('arcade').onclick = () => { location.hash = 'ftg'; };
-  window.addEventListener('hashchange', () => switchMode(location.hash === '#ftg'));
+  window.addEventListener('hashchange', switchMode);
   $('record').onclick = () => record(!recording);
   $('next').onclick = () => arcade ? attack(' > ') : commit([...value(),[]]);
   $('join').onclick = () => attack('+');
@@ -314,5 +322,5 @@
   });
   window.addEventListener('blur', () => record(false));
   document.addEventListener('visibilitychange', () => { if (document.hidden) record(false); });
-  switchMode(location.hash === '#ftg');
+  switchMode();
 })();

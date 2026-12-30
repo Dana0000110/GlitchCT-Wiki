@@ -681,12 +681,13 @@
 </div>
 </div><p>If your site already allows raw HTML, <code>&lt;kbd&gt;Ctrl+Shift+K&lt;/kbd&gt;</code> gives the same result. The shortcode works with Hugo’s default HTML restrictions.</p>
 <h3 id="ftg">16 · FTG — Arcade inputs</h3><p><a href="../keyboard/index.html#ftg">Try the arcade input editor ↗</a></p>
-<p>Face right. Read the number pad from the bottom up. 123 is ↙ ↓ ↘, 456 is ← neutral → and 789 is ↖ ↑ ↗. Select a command to replay it.</p>
+<p>Face right. Read the number pad from the bottom up. 123 is ↙ ↓ ↘, 456 is ← neutral → and 789 is ↖ ↑ ↗. Follow the arrows from the open circle to the solid dot. A return takes a separate path. A small loop marks a repeated direction. Select a command to replay it.</p>
 <p>L, M and H mean light, medium and heavy. P means punch and K means kick. Use + for simultaneous buttons. Spaces between attacks or &gt; start the next input.</p>
 <p>Quarter circle forward <gc-ftg>236 LK</gc-ftg></p>
 <p>Rising motion <gc-ftg>623MP</gc-ftg></p>
 <p>Press two buttons together <gc-ftg>214&#43;LP&#43;LK</gc-ftg></p>
 <p>Link two inputs <gc-ftg>5MP &gt; 236 HP</gc-ftg></p>
+<p>Zangief 720° · Two clockwise turns into heavy punch <gc-ftg>63214789632147896 HP</gc-ftg></p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -696,6 +697,8 @@
 </span><span class="lnt">5
 </span><span class="lnt">6
 </span><span class="lnt">7
+</span><span class="lnt">8
+</span><span class="lnt">9
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-md" data-lang="md"><span class="line"><span class="cl">Quarter circle forward {{&lt; FTG &#34;236 LK&#34; &gt;}}
@@ -705,9 +708,12 @@
 </span></span><span class="line"><span class="cl">Press two buttons together {{&lt; FTG &#34;214+LP+LK&#34; &gt;}}
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">Link two inputs {{&lt; FTG &#34;5MP &gt; 236 HP&#34; &gt;}}
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Zangief 720° · Two clockwise turns into heavy punch {{&lt; FTG &#34;63214789632147896 HP&#34; &gt;}}
 </span></span></code></pre></td></tr></table>
 </div>
-</div></div>
+</div><p>The 720° example starts at 6. The dial shows one circuit and ×2. Replay counts both turns and the shortcode preserves all 17 positions.</p>
+</div>
 
       
     </div>
