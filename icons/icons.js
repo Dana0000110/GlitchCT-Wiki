@@ -8,14 +8,12 @@
   let scope='all', recent=[], matches=[], shown=0, timer, previous;
   try { recent = JSON.parse(localStorage.getItem('gc_recent_marks') || '[]').filter(x=>typeof x==='string').slice(0,24); } catch {}
   function mode(value) {
-    document.documentElement.dataset.mode=value;
     $('mode').textContent=value==='night' ? l('☀ 日间','☀ Day') : l('☾ 夜间','☾ Night');
   }
-  mode(document.documentElement.dataset.mode);
-  $('mode').onclick=()=>{
-    mode(document.documentElement.dataset.mode==='night'?'day':'night');
-    try { localStorage.setItem('glitchct_mode',document.documentElement.dataset.mode); } catch {}
-  };
+  const syncMode = () => mode(document.documentElement.dataset.mode);
+  syncMode();
+  document.addEventListener('glitchct:mode', syncMode);
+  $('mode').onclick = () => document.dispatchEvent(new Event('glitchct:toggle-mode'));
   if (!window.glitchMarks) { $('count').textContent=l('图标加载失败，请刷新重试','Could not load icons. Refresh to retry.'); return; }
   const normalize = s=>s.toLowerCase().replace(/[\s`\\]/g,'');
   const index = new Map(window.glitchMarks.map(([id,label,token,aliases,box,...paths])=>{

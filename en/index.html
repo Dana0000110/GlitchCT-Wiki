@@ -1,5 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="utf-8">
+  <script src="../appearance.js"></script>
+  <link rel="stylesheet" href="../keycaps.css">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GlitchCT · Hugo Theme Wiki</title>
   <meta name="description" content="Set up the GlitchCT Hugo theme, customize the day and night scenes, try shortcodes and browse drink recipes.">
@@ -60,7 +62,6 @@
   lineNos = true
 
 [params]
-  defaultMode = 'night'
   enableCRT = false
   enableMixer = true
   enableCat = true
@@ -234,6 +235,7 @@ The **last drink** of the night.
             <li><a href="shortcodes/index.html#figure">Layout and images</a> · figure, style, link, image, <a href="shortcodes/index.html#gallery">gallery</a></li>
             <li><a href="shortcodes/index.html#admonition">Callouts</a> · admonition and <a href="shortcodes/index.html#admonition-list">12 callout types in one list</a></li>
             <li><a href="shortcodes/index.html#music">Audio and video</a> · music, bilibili, youtube</li>
+            <li><a href="shortcodes/index.html#kbd">Keyboard shortcuts</a>　<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd></li>
             <li><a href="shortcodes/index.html#ruby">Text and interaction</a> · ruby, typeit, raw, <a href="shortcodes/index.html#script">script</a></li>
           </ul>
         </section>
@@ -446,7 +448,7 @@ The **last drink** of the night.
         <section id="faq">
           <h2>Frequently asked questions</h2>
           <details><summary>Why are posts or the search button missing?</summary><p>Check the draft flag and publication date. Set the top-level <code>mainSections</code> to your actual folders, such as <code>['posts', 'notes']</code>. Include JSON in the home outputs and look for <code>index.json</code> after building. Open the site over HTTP or HTTPS and press Ctrl / ⌘ + K.</p></details>
-          <details><summary>Why does the site still open at night?</summary><p>A saved preference takes priority. Change <code>defaultMode</code> to <code>'day'</code> or <code>'night'</code> and test in a fresh private window. The initial scanline setting is <code>enableCRT</code>.</p></details>
+          <details><summary>How do day and night modes work?</summary><p>The theme follows your system color scheme. Select the sun or moon in the navigation bar to switch temporarily in this tab. Select it again to follow the system. Changing the system color scheme also clears the temporary choice. Use <code>enableCRT</code> for scanlines.</p></details>
           <details><summary>Why are styles or images missing under a subpath?</summary><p>Make sure <code>baseURL</code> includes the whole subpath and a trailing slash, as in <code>https://example.org/blog/</code>. For icons and hero images, use relative paths without a leading slash. Check that you have Hugo Extended.</p></details>
           <details><summary>How do I publish the blog and the manual separately?</summary><p>Run <code>hugo --minify</code> in the site root and deploy the generated public directory. The manual is a separate static site. Follow the <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub Pages instructions</a> to publish <code>/docs</code> from a branch or copy just the manual to a separate Pages repository.</p></details>
         </section>

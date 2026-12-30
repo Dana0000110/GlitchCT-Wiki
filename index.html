@@ -2,6 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+  <script src="appearance.js"></script>
+  <link rel="stylesheet" href="keycaps.css">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GlitchCT · 主题手册</title>
   <meta name="description" content="Hugo 主题 GlitchCT 的安装、个性化、文章写作与调酒配方图鉴。">
@@ -62,7 +64,6 @@
   lineNos = true
 
 [params]
-  defaultMode = 'night'
   enableCRT = false
   enableMixer = true
   enableCat = true
@@ -236,6 +237,7 @@ print("18 °C")
             <li><a href="shortcodes/index.html#figure">图文排版</a>　figure、style、link、image、<a href="shortcodes/index.html#gallery">gallery</a></li>
             <li><a href="shortcodes/index.html#admonition">提示与折叠</a>　admonition、<a href="shortcodes/index.html#admonition-list">admonition-list 的 12 种横幅</a></li>
             <li><a href="shortcodes/index.html#music">音频与视频</a>　music、bilibili、youtube</li>
+            <li><a href="shortcodes/index.html#kbd">键盘快捷键</a>　<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd></li>
             <li><a href="shortcodes/index.html#ruby">文字与交互</a>　ruby、typeit、raw、<a href="shortcodes/index.html#script">script</a></li>
           </ul>
         </section>
@@ -448,7 +450,7 @@ print("18 °C")
         <section id="faq">
           <h2>常见问题</h2>
           <details><summary>首页没有文章或找不到搜索按钮</summary><p>检查文章未标记为草稿，发布日期没有晚于构建时间。将站点顶层的 <code>mainSections</code> 指向真实目录，例如 <code>['posts', 'notes']</code>。首页输出必须含 JSON，构建后检查 <code>index.json</code>，通过本地 HTTP 服务或部署网址打开，再按 Ctrl / ⌘ + K 搜索。</p></details>
-          <details><summary>改了日间默认值，为什么仍是夜间</summary><p>读者以前的选择优先。把 <code>defaultMode</code> 设为 <code>'day'</code> 或 <code>'night'</code>，然后在新的隐私窗口确认首次访问效果。CRT 的初始开关为 <code>enableCRT</code>。</p></details>
+          <details><summary>日夜模式如何跟随系统？</summary><p>日夜模式跟随系统配色，系统切换时页面会同步更新。点击导航栏的太阳或月亮可在当前标签页临时切换，再点一次就恢复跟随。系统配色改变时，临时选择也会自动结束。扫描线由 <code>enableCRT</code> 控制。</p></details>
           <details><summary>子路径部署后样式或图片失效</summary><p>确保 <code>baseURL</code> 包含完整子路径和末尾斜线，例如 <code>https://example.org/blog/</code>。站点图标和首图配置使用相对路径，不加开头的斜线。检查 Hugo 使用了 Extended 版本。</p></details>
           <details><summary>如何分别发布博客和本手册</summary><p>博客在站点根目录运行 <code>hugo --minify</code> 并部署生成的 public 目录。手册已经是独立静态文件。推送主题仓库后，可按 <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub Pages 官方说明</a>选择发布分支的 <code>/docs</code> 目录。两者使用不同的发布源。</p></details>
         </section>

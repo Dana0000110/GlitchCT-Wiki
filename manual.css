@@ -99,3 +99,20 @@ header .wrap .lang-link:hover { border-color:var(--aqua);background:var(--paper)
  header .wrap .brand {font-size:26px}
  header .wrap .lang-link {padding:1px 5px}
 }
+/* Use the same system color preference as the live examples. */
+:root[data-mode=day]{color-scheme:light;--base:#f6eddf;--paper:#fffaf1;--text:#382c31;--soft:#745e54;--edge:#d9c5ae;--accent:#a83e37;--aqua:#216167}
+[data-mode=day] .hero{background:linear-gradient(90deg,#fff4dff7,#fff1dfdb 39%,transparent 80%),url("shortcodes/home.webp") 80% 65%/cover}
+[data-mode=day] .hero h1,[data-mode=day] .hero p{color:#382c31;text-shadow:none}
+[data-mode=day] .hero a{color:white}
+[data-mode=day] .hero a+a{border-color:#8a6042;background:#fff7e9;color:#634431}
+[data-mode=day] p,[data-mode=day] li{color:#584334}
+[data-mode=day] code{color:#8e3d44}
+[data-mode=day] pre code{color:var(--aqua)}
+[data-mode=day] input,[data-mode=day] select{border-color:#bda088}
+[data-mode=day] .parts span:nth-child(1){color:#b13349}
+[data-mode=day] .parts span:nth-child(2){color:#8c5800}
+[data-mode=day] .parts span:nth-child(3){color:#3a5593}
+[data-mode=day] .parts span:nth-child(4){color:#446331}
+@media(max-width:600px){
+  [data-mode=day] .hero{background:linear-gradient(0deg,#fff5e6 58%,transparent 80%),url("shortcodes/home.webp") center 62%/cover}
+}
