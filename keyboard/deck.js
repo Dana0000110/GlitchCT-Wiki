@@ -9,12 +9,6 @@
     if (cls) el.className = cls;
     return el;
   };
-  const refreshMode = () => {
-    $('mode').textContent = document.documentElement.dataset.mode === 'day' ? t('☾ 夜间','☾ Night') : t('☀ 日间','☀ Day');
-  };
-  refreshMode();
-  document.addEventListener('glitchct:mode', refreshMode);
-  $('mode').onclick = () => document.dispatchEvent(new Event('glitchct:toggle-mode'));
 
   const keys = new Map(), pads = new Map();
   const icons = $('legends').content;

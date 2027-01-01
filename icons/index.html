@@ -11,16 +11,33 @@
   <script src="data.js" defer></script>
   <script src="icons.js" defer></script>
 <link rel="alternate" hreflang="en" href="../en/icons/index.html">
+  <link rel="stylesheet" href="../masthead.css">
+  <script src="../masthead.js" defer></script>
 </head>
 <body>
-  <header><div class="wrap">
-    <a class="brand" href="../index.html">Glitch<span>CT</span></a>
-    <a href="../index.html#examples">主题手册</a>
-    <button id="mode" type="button" aria-label="切换配色"></button>
-    <a href="../shortcodes/index.html#icons">行内用法 ↗</a>
-  <a class="lang-link" lang="en" hreflang="en" href="../en/icons/index.html">English</a></div></header>
+  <header class="wiki-head">
+  <div class="wiki-row">
+    <a class="wiki-logo" href="../index.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" shape-rendering="crispEdges">
+  <path d="M1 5h19v2H1zm2 2h2v2H3zm2 2h2v2H5zm2 2h2v2H7zm2 2h5v2H9zm7-6h2v2h-2zm-2 2h2v2h-2zm-2 2h2v2h-2zm-2 4h2v6h-2zm-4 6h10v2H6z"/>
+  <path fill="var(--hot)" d="M5 7h11v2H5zm2 2h7v2H7zm2 2h4v2H9zm9-9h4v4h-4zm-2 2h2v2h-2z"/>
+  <path fill="var(--mint)" d="M4 1h2v3H4zM2 2h6v1H2zm14 13h2v4h-2zm-1 1h4v2h-4z"/>
+</svg>Glitch<span>CT</span></a>
+    <div class="wiki-pages" role="navigation" aria-label="手册导航">
+      <a href="../index.html">使用手册</a>
+      <a href="../settings/index.html">配置速查</a>
+      <a href="../shortcodes/index.html">短码实作</a>
+      <a href="../icons/index.html" aria-current="page">图标查询</a>
+      <a href="../keyboard/index.html">交互键盘</a>
+    </div>
+    <div class="wiki-actions">
+      <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT">GitHub</a>
+      <button type="button" id="wiki-mode" hidden></button>
+      <a class="lang-link" lang="en" hreflang="en" href="../en/icons/index.html">English</a>
+    </div>
+  </div>
+</header>
   <main class="wrap">
-    <a href="../keyboard/index.html" style="display:inline-block;margin-top:1em">交互键盘与街机指令 ↗</a>
+    <a href="../shortcodes/index.html#icons" style="display:inline-block;margin-top:1em">行内图标用法 ↗</a>
     <div class="intro">
       <div>
         <span class="eyebrow">GLITCH_CT &nbsp; / &nbsp; ICON LIBRARY</span>

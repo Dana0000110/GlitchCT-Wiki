@@ -1,0 +1,41 @@
+@font-face{font-family:WikiPixel;src:url("jersey-10.woff2") format("woff2");font-display:swap}
+header.wiki-head{
+  --ink:#f8f4fe;--dim:#c5bed9;--line:#3a344e;--hot:#ff78ac;--mint:#70e9df;--back:#100f1e;
+  background:var(--back);color:var(--ink);border-bottom:1px solid var(--line);
+  font:14px/1.5 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  position:relative;z-index:3
+}
+[data-mode=day] header.wiki-head{
+  --ink:#382c31;--dim:#70594f;--line:#d9c5ae;--hot:#a83e37;--mint:#216167;--back:#fff8ee
+}
+.wiki-row{display:flex;align-items:center;width:min(1120px,92%);margin:auto;gap:clamp(16px,3vw,48px);min-height:72px}
+.wiki-head .wiki-row a,.wiki-head .wiki-row button{
+  display:inline-flex;align-items:center;justify-content:center;margin:0;padding:0;
+  text-decoration:none;white-space:nowrap;letter-spacing:normal;color:var(--dim);
+  font:inherit;cursor:pointer;background:none;border:0;box-shadow:none;border-radius:0
+}
+.wiki-head .wiki-row a.wiki-logo{font:36px/1 WikiPixel,monospace;color:var(--ink)}
+.wiki-logo span{color:var(--hot)}
+.wiki-logo svg{width:29px;height:29px;margin-right:7px;color:var(--mint)}
+.wiki-pages,.wiki-actions{display:flex;align-items:center;gap:clamp(14px,2vw,28px)}
+.wiki-row .wiki-actions{margin-left:auto;gap:8px}
+.wiki-head .wiki-pages a{position:relative;min-height:44px;font-weight:600}
+.wiki-head .wiki-pages a[aria-current]{color:var(--hot)}
+.wiki-pages a[aria-current]::after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:currentColor}
+.wiki-head .wiki-actions :is(a,button){color:var(--mint);border:1px solid var(--line);border-radius:4px;min-height:36px;padding:0 10px}
+.wiki-head .wiki-actions button{min-width:38px;font:20px/1 "Segoe UI Symbol",sans-serif;padding:0}
+.wiki-head .wiki-row :is(a,button):hover{color:var(--hot);border-color:currentColor}
+.wiki-head :focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.wiki-head [hidden]{display:none!important}
+@media(max-width:900px){
+  .wiki-row{flex-wrap:wrap;gap:0;padding-top:10px}
+  .wiki-pages{order:3;width:100%;justify-content:space-between;gap:3px;flex-wrap:wrap}
+  .wiki-head .wiki-pages a{font-size:13px}
+  .wiki-head .wiki-row a.wiki-logo{font-size:32px}
+}
+@media(max-width:410px){
+  .wiki-head .wiki-pages a{font-size:12px}
+  .wiki-logo svg{width:22px;margin-right:4px}
+  .wiki-row .wiki-actions{gap:4px}
+  .wiki-head .wiki-actions a{padding:0 6px}
+}

@@ -7,13 +7,6 @@
   const chinese = { java:'咖啡',latex:'排版 公式',github:'代码 仓库',bilibili:'哔哩哔哩 b站 小电视',email:'邮箱 邮件 信封',rss:'订阅',steam:'蒸汽 游戏',wechat:'微信',sinaweibo:'微博',qq:'企鹅',youtube:'油管',neteasecloudmusic:'网易云音乐',apple:'苹果',linux:'企鹅',android:'安卓',windows11:'微软 视窗',rust:'锈',zhihu:'知乎',douyin:'抖音',baidu:'百度',xiaohongshu:'小红书',alipay:'支付宝',tencentqq:'腾讯',tencentcloud:'腾讯云',cloudflare:'云',taobao:'淘宝',weixin:'微信',google:'谷歌',python:'蟒蛇',weixinpay:'微信支付' };
   let scope='all', recent=[], matches=[], shown=0, timer, previous;
   try { recent = JSON.parse(localStorage.getItem('gc_recent_marks') || '[]').filter(x=>typeof x==='string').slice(0,24); } catch {}
-  function mode(value) {
-    $('mode').textContent=value==='night' ? l('☀ 日间','☀ Day') : l('☾ 夜间','☾ Night');
-  }
-  const syncMode = () => mode(document.documentElement.dataset.mode);
-  syncMode();
-  document.addEventListener('glitchct:mode', syncMode);
-  $('mode').onclick = () => document.dispatchEvent(new Event('glitchct:toggle-mode'));
   if (!window.glitchMarks) { $('count').textContent=l('图标加载失败，请刷新重试','Could not load icons. Refresh to retry.'); return; }
   const normalize = s=>s.toLowerCase().replace(/[\s`\\]/g,'');
   const index = new Map(window.glitchMarks.map(([id,label,token,aliases,box,...paths])=>{
