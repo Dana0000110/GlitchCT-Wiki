@@ -505,25 +505,25 @@
 </div>
 </div><h2 id="音频与视频">音频与视频</h2>
 <h3 id="music">8 · music　在正文里放一张歌单</h3>
-<p>点「加载播放器」后才连接音乐平台，再点一次即可关闭。下面用网易云歌单演示。换成自己的分享链接即可，也可用 <code>server</code>、<code>type</code>、<code>id</code> 指定来源、类型与编号。曲目能否播放取决于平台授权与登录状态。</p>
+<p>点「加载播放器」后才连接音乐平台，再点一次即可关闭。下方 0000 是占位编号，试用时请换成自己的公开歌单链接，也可用 <code>server</code>、<code>type</code>、<code>id</code> 指定来源、类型与编号。曲目能否播放取决于平台授权与登录状态。</p>
 <figure class="gc-media gc-music">
     <figcaption>
       <span class="gc-record" aria-hidden="true"></span>
-      <span class="gc-track"><strong>夜班歌单</strong><small>网易云音乐 · 2426208203</small></span>
+      <span class="gc-track"><strong>夜班歌单</strong><small>网易云音乐 · 0000</small></span>
       <button type="button" hidden aria-expanded="false" class="gc-load">
         <span data-zh="加载播放器" data-en="Load player">加载播放器</span>
         <span data-zh="关闭播放器" data-en="Close player">关闭播放器</span>
       </button>
-      <a href="https://music.163.com/playlist?id=2426208203" target="_blank" rel="noopener" aria-label="夜班歌单 ↗"><span data-zh="原站" data-en="Source">原站</span> ↗</a>
+      <a href="https://music.163.com/playlist?id=0000" target="_blank" rel="noopener" aria-label="夜班歌单 ↗"><span data-zh="原站" data-en="Source">原站</span> ↗</a>
     </figcaption>
-    <template><iframe src="https://music.163.com/outchain/player?type=0&amp;id=2426208203&amp;auto=0&amp;height=430" height="450" title="夜班歌单" allow="encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></template>
+    <template><iframe src="https://music.163.com/outchain/player?type=0&amp;id=0000&amp;auto=0&amp;height=430" height="450" title="夜班歌单" allow="encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></template>
   </figure>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-md" data-lang="md"><span class="line"><span class="cl">{{&lt; music url=&#34;https://music.163.com/playlist?id=2426208203&#34; name=&#34;夜班歌单&#34; &gt;}}</span></span></code></pre></td></tr></table>
+<pre tabindex="0" class="chroma"><code class="language-md" data-lang="md"><span class="line"><span class="cl">{{&lt; music url=&#34;https://music.163.com/playlist?id=0000&#34; name=&#34;夜班歌单&#34; &gt;}}</span></span></code></pre></td></tr></table>
 </div>
 </div><h3 id="bilibili">9 · bilibili　直接打开指定分 P</h3>
 <p>在 <code>id</code> 中填 BV 号、AV 号或完整视频地址。<code>p</code> 从 1 开始，<code>t</code> 是起播秒数。这里选的是刘宝瑞《黄半仙》所在的第 4 P。若内嵌播放器受限，可从下方入口去 B 站打开。</p>

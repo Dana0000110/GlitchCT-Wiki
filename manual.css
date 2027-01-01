@@ -13,6 +13,10 @@ header a,nav a,footer a{text-decoration:none}
 header a:last-child,footer a{margin-left:auto;font-family:var(--mono)}
 .brand{font:38px/1 Jersey,var(--mono);color:var(--text)}
 .brand span{color:var(--accent)}
+.project-links{display:flex;align-items:center;flex-wrap:wrap;gap:4px 22px;padding:12px 0;border-bottom:1px solid var(--edge);font-size:14px}
+.project-links a{padding:5px 0;text-decoration:none}
+.project-links a:first-child{color:var(--accent);font-weight:700}
+.project-links a:is(:focus-visible,:hover){text-decoration:underline}
 .hero{margin-top:28px;padding:50px 4%;background:linear-gradient(90deg,#090613e8,#090613ce 35%,transparent 68%),url("bar.webp") center 66%/cover;border:1px solid var(--edge)}
 .hero span{color:var(--aqua);font:13px var(--mono);letter-spacing:.1em}
 h1{font-size:clamp(26px,3.5vw,40px);line-height:1.4;margin:9px 0}
