@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>配置速查与操作指南 · Glitch_CT v0.1.0-beta.2</title>
+  <title>配置速查与操作指南 · Glitch_CT v0.1.0-beta.3</title>
   <script src="../appearance.js"></script>
   <link rel="stylesheet" href="../manual.css">
   <link rel="stylesheet" href="../settings/settings.css">
@@ -36,7 +36,7 @@
 </header>
   <main class="wrap" id="top">
     <div class="guide-head">
-      <a class="edition" href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/tree/v0.1.0-beta.2">Glitch_CT &nbsp; v0.1.0-beta.2 ↗</a>
+      <a class="edition" href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/releases/tag/v0.1.0-beta.3">Glitch_CT &nbsp; v0.1.0-beta.3 ↗</a>
       <h1>配置速查与操作指南</h1>
       <p>从第一篇文章开始，或按设置名查找示例。各段配置可单独使用，合并到已有文件时只补需要的键。</p>
       <div class="lookup" hidden>
@@ -57,7 +57,7 @@
         <a href="#update">07　扩展、升级与排错</a>
       </nav>
       <div class="pages">
-        <p id="empty" hidden>没有匹配项。可以尝试缩短关键词，或打开 <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/blob/main/exampleSite/hugo.toml">完整配置示例</a>。</p>
+        <p id="empty" hidden>没有匹配项。可以尝试缩短关键词，或打开 <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/blob/v0.1.0-beta.3/exampleSite/hugo.toml">完整配置示例</a>。</p>
         <section id="start">
           <h2>从空站到第一篇</h2>
           <div class="topic" id="install">
@@ -69,9 +69,9 @@
 cd my-blog
 git init
 git submodule add https://github.com/Dana0000110/hugo-theme-Glitch_CT.git themes/GlitchCT
-git -C themes/GlitchCT checkout v0.1.0-beta.2</code></pre>
+git -C themes/GlitchCT checkout v0.1.0-beta.3</code></pre>
             </div>
-            <p>没有 Git 时解压下载的 ZIP，改名后确认路径为 <code>my-blog/themes/GlitchCT/theme.toml</code>。可先在主题目录运行 <code>hugo server --source exampleSite --themesDir ../..</code>，单独看示例站。</p>
+            <p>没有 Git 时，从 <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/releases/tag/v0.1.0-beta.3">Releases</a> 下载主题安装包，解压到 <code>my-blog/themes/</code>，确认路径为 <code>my-blog/themes/GlitchCT/theme.toml</code>。可先在主题目录运行 <code>hugo server --source exampleSite --themesDir ../..</code>，单独看示例站。</p>
           </div>
           <div class="topic" id="npm">
             <h3><a href="#npm">可选 · 用 npm 跟随 GitHub 标签更新</a></h3>
@@ -79,7 +79,7 @@ git -C themes/GlitchCT checkout v0.1.0-beta.2</code></pre>
             <p>在博客根目录操作。没有 <code>package.json</code> 时新建它，内容为 <code>{"private":true}</code>。保留已有文件，先确认尚未使用同名脚本和依赖。保留原来的 <code>themes/GlitchCT/</code>，记下原配置。</p>
             <div class="snippet" data-kind="shell">
               <div class="file"><span>终端 · 站点根目录</span></div>
-              <pre><code>npm install --save-dev --ignore-scripts https://codeload.github.com/Dana0000110/hugo-theme-Glitch_CT/tar.gz/refs/tags/v0.1.0-beta.2
+              <pre><code>npm install --save-dev --ignore-scripts https://codeload.github.com/Dana0000110/hugo-theme-Glitch_CT/tar.gz/refs/tags/v0.1.0-beta.3
 npm pkg set "scripts.theme:update=node node_modules/glitchct/scripts/update.mjs"</code></pre>
             </div>
             <p>在站点配置的首个表头之前调整这两个键，保留其他设置。下面通用示例中的 <code>theme</code> 请跳过。<code>themesDir</code> 对所有主题生效，多主题站点建议继续用 Git。</p>
@@ -111,7 +111,7 @@ mainSections = ['posts']
   lineNos = true</code></pre>
             </div>
             <p><code>baseURL</code> 包含部署子路径和结尾斜杠。<code>locale</code> 设置页面语言标记，界面切换只显示已有译文。<code>hasCJKLanguage</code> 影响中日韩字数及摘要，<code>enableEmoji</code> 可用 <code>:smile:</code>。只有 <code>theme</code> 是启用本主题必须添加的键。先试用时不必复制整份示例配置。</p>
-            <a class="more" href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/blob/main/exampleSite/hugo.toml">逐行注释的示例站配置 ↗</a>
+            <a class="more" href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/blob/v0.1.0-beta.3/exampleSite/hugo.toml">逐行注释的示例站配置 ↗</a>
           </div>
           <div class="topic" id="new">
             <h3><a href="#new">新建草稿与发布检查</a></h3>
@@ -414,7 +414,6 @@ en = ["Your seat is saved.", "Back before the ice melts?"]</code></pre>
           <h2>日夜互动与评论</h2>
           <div class="topic" id="switches">
             <h3><a href="#switches">只想保留白天的猫？</a></h3>
-            <p><a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/archive/refs/heads/main.zip">main 源码包</a>已加入新版调酒台。<a href="../index.html#bar">用图钉固定配方</a>不改变用量，点「调制」才上桌。beta.2 发行包保留发布时的交互。</p>
             <p>初次访问跟随系统外观。手动切换后在当前标签页保留选择，切回与系统一致的模式即可恢复跟随。<code>enableCRT</code> 只设扫描线初始状态。以下示例保留日间被炉和电台，关闭夜间调酒台。</p>
             <div class="snippet" data-kind="toml">
               <div class="file"><span>hugo.toml</span></div>
@@ -586,7 +585,7 @@ One more cup?
               <div class="file"><span>终端 · 站点目录</span></div>
               <pre><code>git submodule update --init --recursive
 git -C themes/GlitchCT fetch --tags origin
-git -C themes/GlitchCT checkout v0.1.0-beta.2
+git -C themes/GlitchCT checkout v0.1.0-beta.3
 hugo server -D</code></pre>
             </div>
             <p>升级前用 <code>git -C themes/GlitchCT rev-parse HEAD</code> 记下旧提交。换成目标标签预览，若需回退就 checkout 旧提交。验证满意后，在博客仓库记录子模块指针。<code>git submodule update --remote -- themes/GlitchCT</code> 会跟随远端分支，可能包含尚未打标签的改动。</p>
@@ -595,6 +594,6 @@ hugo server -D</code></pre>
       </div>
     </div>
   </main>
-  <footer class="wrap">Glitch_CT &nbsp; v0.1.0-beta.2<a href="#top">返回顶部 ↑</a></footer>
+  <footer class="wrap">Glitch_CT &nbsp; v0.1.0-beta.3<a href="#top">返回顶部 ↑</a></footer>
 </body>
 </html>
