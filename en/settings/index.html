@@ -58,7 +58,7 @@
         <a href="#update">07　Customize and update</a>
       </nav>
       <div class="pages">
-        <p id="empty" hidden>No matches. Try fewer words or see the <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/blob/v0.1.0-beta.2/exampleSite/hugo.toml">full example</a>.</p>
+        <p id="empty" hidden>No matches. Try fewer words or see the <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/blob/main/exampleSite/hugo.toml">full example</a>.</p>
         <section id="start">
           <h2>First post</h2>
           <div class="topic" id="install">
@@ -97,7 +97,7 @@ theme = 'glitchct'</code></pre>
             <div class="snippet" data-kind="toml">
               <div class="file"><span>hugo.toml</span></div>
               <pre><code>baseURL = 'https://example.org/blog/'
-title = 'Night Notes'
+title = 'The Night Shift'
 theme = 'GlitchCT'
 locale = 'zh-CN'
 hasCJKLanguage = true
@@ -112,7 +112,7 @@ mainSections = ['posts']
   lineNos = true</code></pre>
             </div>
             <p>Include the deployment path and trailing slash in <code>baseURL</code>. <code>locale</code> sets the HTML language. The UI switch shows supplied translations. <code>hasCJKLanguage</code> affects CJK word counts and summaries. <code>enableEmoji</code> enables names such as <code>:smile:</code>. Adding <code>theme</code> alone activates the theme.</p>
-            <a class="more" href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/blob/v0.1.0-beta.2/exampleSite/hugo.toml">Annotated example configuration ↗</a>
+            <a class="more" href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/blob/main/exampleSite/hugo.toml">Annotated example configuration ↗</a>
           </div>
           <div class="topic" id="new">
             <h3><a href="#new">Create drafts and check a build</a></h3>
@@ -139,16 +139,16 @@ hugo server -D</code></pre>
             <div class="snippet" data-kind="toml">
               <div class="file"><span>hugo.toml</span></div>
               <pre><code>[params]
-  brand = 'Observatory'
-  authorName = 'Editor'
-  description = 'Notes from the hill'
-  dayLabel = 'DAY'
-  nightLabel = 'NIGHT'
-  dayIntro = '白天整理昨晚的记录。'
-  nightIntro = '今晚一起看星星。'
-  dayIntroEn = 'Sorting last night’s notes.'
-  nightIntroEn = 'Let’s look at the stars.'
-  footerQuote = 'Look up.'</code></pre>
+  brand = 'Night Shift'
+  authorName = 'Jill'
+  description = 'A bar log from Glitch City.'
+  dayLabel = 'JILL’S ROOM'
+  nightLabel = 'VA-11 HALL-A'
+  dayIntro = 'Fore 占了被炉的一半。另一半，留给你。'
+  nightIntro = '雨水顺着霓虹招牌往下淌。进来坐吧，第一杯想喝什么？'
+  dayIntroEn = 'Fore took half the kotatsu. The other half is yours.'
+  nightIntroEn = 'Rain drips off the neon sign. Come in. What are you having?'
+  footerQuote = 'Stay for one more song.'</code></pre>
             </div>
             <p>Without <code>nightIntro</code> the home page uses its body text, then the description. <code>dayIntro</code> defaults to the night text. Supply <code>dayIntroEn</code> and <code>nightIntroEn</code> for the English interface. See <code>exampleSite/content/_index.md</code> for the demo overrides.</p>
           </div>
@@ -163,7 +163,7 @@ hugo server -D</code></pre>
 
 [params.hero]
   enabled = true
-  title = 'Night Notes'
+  title = 'The Night Shift'
   dayImage = 'images/room.webp'
   nightImage = 'images/counter.webp'
   showTitle = true
@@ -249,21 +249,21 @@ hugo server -D</code></pre>
             <div class="snippet" data-kind="md">
               <div class="file"><span>Markdown</span></div>
               <pre><code>+++
-title = 'First light'
+title = 'First order of the night: Sugar Rush'
 date = 2025-08-08
 lastmod = 2025-08-10
 draft = false
-author = 'Editor'
-description = 'Notes from the first observation.'
-categories = ['Field notes']
-tags = ['Stars', 'Sky']
+author = 'Jill'
+description = 'The order on the back of a coaster.'
+categories = ['Bar log']
+tags = ['Sugar Rush', 'Recipes']
 cover = 'cover.webp'
 toc = true
 +++
 
-## First observation
+## The first order
 
-A clear sky.</code></pre>
+Two parts Adelhyde, one part Powdered Delta. Mix without ice.</code></pre>
             </div>
             <p>Sharing prefers post fields <code>shareImage</code>, <code>cover</code>, <code>featuredImage</code> and <code>featuredImagePreview</code>, then <code>params.shareImage</code>. Check the published <code>og:image</code> URL from outside your site. <code>responsiveImages</code> is on by default for eligible local images. Remote images keep their URLs.</p>
           </div>
@@ -352,12 +352,12 @@ en = ["Your seat is saved.", "Back before the ice melts?"]</code></pre>
   view = 'joinery'
   profile = 'auto'
   chooser = false
-  name = 'Editor'
+  name = 'Jill'
   avatar = 'images/avatar.webp'
-  role = '站长'
-  roleEn = 'Author'
-  intro = '欢迎坐坐。'
-  introEn = 'Welcome.'
+  role = '夜班调酒师'
+  roleEn = 'Night bartender'
+  intro = '点唱机旁边还有空位。'
+  introEn = 'There’s a seat by the jukebox.'
   showProfile = true
   showTitle = true
   showIntro = true
@@ -415,6 +415,7 @@ en = ["Your seat is saved.", "Back before the ice melts?"]</code></pre>
           <h2>Widgets and comments</h2>
           <div class="topic" id="switches">
             <h3><a href="#switches">Keep the cat without the bar</a></h3>
+            <p>The <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/archive/refs/heads/main.zip">main branch ZIP</a> includes the new mixer. <a href="../index.html#bar">Pin a recipe</a> to follow its quantities without changing the shaker. Press Mix to confirm. The beta.2 release archive predates this change.</p>
             <p>Appearance follows the OS initially. A manual choice lasts for this tab. Select the system’s current appearance to resume automatic changes. <code>enableCRT</code> sets the initial scanlines. This example keeps the cat and radio while hiding the night bar.</p>
             <div class="snippet" data-kind="toml">
               <div class="file"><span>hugo.toml</span></div>

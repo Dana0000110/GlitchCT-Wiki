@@ -57,7 +57,7 @@
         <a href="#update">07　扩展、升级与排错</a>
       </nav>
       <div class="pages">
-        <p id="empty" hidden>没有匹配项。可以尝试缩短关键词，或打开 <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/blob/v0.1.0-beta.2/exampleSite/hugo.toml">完整配置示例</a>。</p>
+        <p id="empty" hidden>没有匹配项。可以尝试缩短关键词，或打开 <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/blob/main/exampleSite/hugo.toml">完整配置示例</a>。</p>
         <section id="start">
           <h2>从空站到第一篇</h2>
           <div class="topic" id="install">
@@ -96,7 +96,7 @@ theme = 'glitchct'</code></pre>
             <div class="snippet" data-kind="toml">
               <div class="file"><span>hugo.toml</span></div>
               <pre><code>baseURL = 'https://example.org/blog/'
-title = 'Night Notes'
+title = '夜班手记'
 theme = 'GlitchCT'
 locale = 'zh-CN'
 hasCJKLanguage = true
@@ -111,7 +111,7 @@ mainSections = ['posts']
   lineNos = true</code></pre>
             </div>
             <p><code>baseURL</code> 包含部署子路径和结尾斜杠。<code>locale</code> 设置页面语言标记，界面切换只显示已有译文。<code>hasCJKLanguage</code> 影响中日韩字数及摘要，<code>enableEmoji</code> 可用 <code>:smile:</code>。只有 <code>theme</code> 是启用本主题必须添加的键。先试用时不必复制整份示例配置。</p>
-            <a class="more" href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/blob/v0.1.0-beta.2/exampleSite/hugo.toml">逐行注释的示例站配置 ↗</a>
+            <a class="more" href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/blob/main/exampleSite/hugo.toml">逐行注释的示例站配置 ↗</a>
           </div>
           <div class="topic" id="new">
             <h3><a href="#new">新建草稿与发布检查</a></h3>
@@ -138,16 +138,16 @@ hugo server -D</code></pre>
             <div class="snippet" data-kind="toml">
               <div class="file"><span>hugo.toml</span></div>
               <pre><code>[params]
-  brand = 'Observatory'
-  authorName = 'Editor'
-  description = 'Notes from the hill'
-  dayLabel = 'DAY'
-  nightLabel = 'NIGHT'
-  dayIntro = '白天整理昨晚的记录。'
-  nightIntro = '今晚一起看星星。'
-  dayIntroEn = 'Sorting last night’s notes.'
-  nightIntroEn = 'Let’s look at the stars.'
-  footerQuote = 'Look up.'</code></pre>
+  brand = 'Night Shift'
+  authorName = 'Jill'
+  description = 'Glitch City 的吧台见闻、调酒配方和下班后的日常。'
+  dayLabel = 'JILL’S ROOM'
+  nightLabel = 'VA-11 HALL-A'
+  dayIntro = 'Fore 占了被炉的一半。另一半，留给你。'
+  nightIntro = '雨水顺着霓虹招牌往下淌。进来坐吧，第一杯想喝什么？'
+  dayIntroEn = 'Fore took half the kotatsu. The other half is yours.'
+  nightIntroEn = 'Rain drips off the neon sign. Come in. What are you having?'
+  footerQuote = '再坐一首歌的时间吧。'</code></pre>
             </div>
             <p><code>nightIntro</code> 为空时取首页正文，接着回退到简介。<code>dayIntro</code> 为空时沿用夜间文字。<code>dayIntroEn</code> 和 <code>nightIntroEn</code> 供英文界面使用。示例站的名字和文字也在 <code>exampleSite/content/_index.md</code> 里。</p>
           </div>
@@ -162,7 +162,7 @@ hugo server -D</code></pre>
 
 [params.hero]
   enabled = true
-  title = 'Night Notes'
+  title = '夜班手记'
   dayImage = 'images/room.webp'
   nightImage = 'images/counter.webp'
   showTitle = true
@@ -248,21 +248,21 @@ hugo server -D</code></pre>
             <div class="snippet" data-kind="md">
               <div class="file"><span>Markdown</span></div>
               <pre><code>+++
-title = 'First light'
+title = '今晚的第一杯，Sugar Rush'
 date = 2025-08-08
 lastmod = 2025-08-10
 draft = false
-author = 'Editor'
-description = 'Notes from the first observation.'
-categories = ['Field notes']
-tags = ['Stars', 'Sky']
+author = 'Jill'
+description = '杯垫背面的订单。'
+categories = ['吧台日志']
+tags = ['Sugar Rush', '调酒笔记']
 cover = 'cover.webp'
 toc = true
 +++
 
-## First observation
+## 今晚的订单
 
-A clear sky.</code></pre>
+两份 Adelhyde，一份 Powdered Delta。调和，不加冰。</code></pre>
             </div>
             <p>外链分享图先查文章的 <code>shareImage</code>、<code>cover</code>、<code>featuredImage</code>、<code>featuredImagePreview</code>，最后查站点的 <code>params.shareImage</code>。检查生成页的 <code>og:image</code> 是否能从站外打开。<code>responsiveImages</code> 默认开启，为可处理的本地位图生成多种宽度，远程图片保持原地址。</p>
           </div>
@@ -351,12 +351,12 @@ en = ["Your seat is saved.", "Back before the ice melts?"]</code></pre>
   view = 'joinery'
   profile = 'auto'
   chooser = false
-  name = 'Editor'
+  name = 'Jill'
   avatar = 'images/avatar.webp'
-  role = '站长'
-  roleEn = 'Author'
-  intro = '欢迎坐坐。'
-  introEn = 'Welcome.'
+  role = '夜班调酒师'
+  roleEn = 'Night bartender'
+  intro = '点唱机旁边还有空位。'
+  introEn = 'There’s a seat by the jukebox.'
   showProfile = true
   showTitle = true
   showIntro = true
@@ -414,6 +414,7 @@ en = ["Your seat is saved.", "Back before the ice melts?"]</code></pre>
           <h2>日夜互动与评论</h2>
           <div class="topic" id="switches">
             <h3><a href="#switches">只想保留白天的猫？</a></h3>
+            <p><a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/archive/refs/heads/main.zip">main 源码包</a>已加入新版调酒台。<a href="../index.html#bar">用图钉固定配方</a>不改变用量，点「调制」才上桌。beta.2 发行包保留发布时的交互。</p>
             <p>初次访问跟随系统外观。手动切换后在当前标签页保留选择，切回与系统一致的模式即可恢复跟随。<code>enableCRT</code> 只设扫描线初始状态。以下示例保留日间被炉和电台，关闭夜间调酒台。</p>
             <div class="snippet" data-kind="toml">
               <div class="file"><span>hugo.toml</span></div>
