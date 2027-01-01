@@ -27,11 +27,13 @@
       <nav aria-label="Contents">
         <a href="#install">01　Install</a>
         <a href="#custom">02　Site and scenes</a>
-        <a href="#writing">03　Writing</a>
-        <a href="#examples">04　Shortcodes</a>
-        <a href="#bar">05　Cat and bar</a>
-        <a href="#catalog">06　Recipes</a>
-        <a href="#faq">07　FAQ</a>
+        <a href="#about">03　About</a>
+        <a href="#writing">04　Writing</a>
+        <a href="#examples">05　Shortcodes</a>
+        <a href="#bar">06　Cat and bar</a>
+        <a href="#radio">07　Radio</a>
+        <a href="#catalog">08　Recipes</a>
+        <a href="#faq">09　FAQ</a>
       </nav>
       <div class="pages">
         <section id="install">
@@ -128,6 +130,42 @@ The telescope is ready. Come see the stars.</code></pre>
   weight = 10
   [menus.main.params]
     en = 'Journal'</code></pre>
+        </section>
+        <section id="about">
+          <h2>About page</h2>
+          <p>Create <code>content/about.md</code>. For an existing page, add <code>layout = "about"</code> to its front matter and keep its content. The menu entry below is optional. Each second-level heading starts a chapter. Images, links and shortcodes work as they do in posts.</p>
+          <pre><code>+++
+title = "About"
+layout = "about"
+[menus.main]
+  identifier = "about"
+  weight = 40
++++
+
+## About me
+
+Introduce yourself here.
+
+## About this site
+
+What will readers find here?</code></pre>
+          <h3>Profile and drink</h3>
+          <p>Merge these tables into your site’s <code>hugo.toml</code>. The profile uses the home page author and links by default. Set <code>social = []</code> to hide those links. To add a portrait, place your image in <code>static/images/</code> and uncomment the matching path.</p>
+          <pre><code>[params.about]
+  view = "joinery"
+  # avatar = "images/avatar.webp"
+  widgets = ["toc", "drink"]
+  motion = true
+  readingLight = true
+
+[params.about.drink]
+  enabled = true
+  placement = "auto"
+  coaster = true
+  recipes = [{ mix = "111", name = "Sunset", reply = "Cheers!" }]</code></pre>
+          <p>Pick three portions, mix, then offer the glass with the button or drag it to the portrait. The digits in <code>mix</code> count cherry, lemon and mint in that order. Try one of each to see the custom reply. Use <code>placement = "toggle"</code> to start collapsed or <code>"open"</code> to keep the controls visible. Set <code>enabled = false</code> to remove the drink.</p>
+          <h3>Reading and motion</h3>
+          <p>The default Joinery layout follows the day and night palettes. Chapter titles animate once as they come into view. Click the star by the portrait or focus it with Tab and press Enter to replay. Use <code>readingLight = false</code> to hide the reading highlight. Set <code>motion = false</code> or enable reduced motion on your device for a static view. The text and contents remain readable without JavaScript.</p>
         </section>
         <section id="writing">
           <h2>Posts and code</h2>
@@ -277,14 +315,20 @@ The **last drink** of the night.
             <li>Mixing is the default. Select Blend to change the method. Ice and aging are independent. If the recipe does not match, the bartender serves A Mess. The glitch colors stay inside its dialogue box. Close it to adjust your ingredients.</li>
             <li>Reset clears the shaker and restores the default palette. You can switch between day and night independently. Reader preferences stay in the current browser.</li>
           </ul>
-          <h3 id="radio">Footer radio and registrations</h3>
+        </section>
+        <section id="radio">
+          <h2>Day and night radio</h2>
+          <p>On desktop the radio docks above the footer. At widths up to 900 px, tap the level meter in the navigation bar to open it. Scrolling the page by 32 px folds it away. Scrolling inside the queue keeps it open. Press Escape or tap outside to close it without interrupting playback.</p>
+          <p>To hide the radio and its shortcuts, set <code>enableJukebox = false</code> under <code>[params]</code> in your site’s <code>hugo.toml</code>.</p>
+          <h3>Footer registrations</h3>
           <p>In the site’s <code>hugo.toml</code>, add the registration numbers under the existing <code>[params]</code> table. Fill in either or both fields. The registration row stays hidden when both are blank.</p>
           <pre><code>  icp = ""
   icpURL = "https://beian.miit.gov.cn/"
   moeICP = ""
   moeICPURL = ""</code></pre>
           <p>Use <code>icp</code> for the full MIIT registration label. For <code>moeICP</code>, enter the digits in quotes or the full label. The theme builds a link to the <a href="https://icp.gov.moe/20190000.html">Moe ICP record</a>. Fill in <code>moeICPURL</code> only to override that URL.</p>
-          <p>The radio docks above the footer and keeps playing when collapsed. Without a source, the cassette runs as a silent demo. Add one table per track at the end of the file. Each scene prefers its own <code>day</code> or <code>night</code> list and falls back to <code>tracks</code>. To share one playlist, use only the last group.</p>
+          <h3>Playlists and players</h3>
+          <p>Without a source, the cassette runs as a silent demo. Add one table per track at the end of the file. Each scene prefers its own <code>day</code> or <code>night</code> list and falls back to <code>tracks</code>. To share one playlist, use only the last group.</p>
           <pre><code>[[params.radio.night]]
   title = "Late-night picks"
   artist = "Artist"
@@ -295,7 +339,8 @@ The **last drink** of the night.
 [[params.radio.tracks]]
   title = "Shared track"
   src = "https://example.org/shared.mp3"</code></pre>
-          <p>Use authorized direct HTTPS audio URLs, live streams or browser-compatible audio paths relative to <code>static/</code>. URLs are public, so keep credentials out of them. For platform share links, use the <code>music</code> shortcode inside a post. Audio loads when the reader presses Play and stops on page navigation.</p>
+          <p>Use authorized direct HTTPS audio URLs, live streams or browser-compatible audio paths relative to <code>static/</code>. URLs are public, so keep credentials out of them. For platform share links, use the <code>music</code> shortcode inside a post. Direct audio loads when the reader presses Play and stops on page navigation.</p>
+          <p>For a NetEase embed, replace <code>src</code> in that entry with <code>netease</code> and set its value to the numeric ID in quotes. Set <code>type</code> to <code>"song"</code> (default), <code>"playlist"</code> or <code>"album"</code>. Open the radio to load the player, use its own play button and select Eject to stop and unload it.</p>
           <p>Use <code>enableMixer</code> and <code>enableJukebox</code> to control the bar and radio respectively. Playback requires a click. Edit the dialogue in <code>assets/js/quotes.js</code> and the recipes in <code>assets/js/drinks.js</code>.</p>
         </section>
         <section id="catalog">

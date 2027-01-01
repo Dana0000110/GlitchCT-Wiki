@@ -29,11 +29,13 @@
       <nav aria-label="手册目录">
         <a href="#install">01　安装与预览</a>
         <a href="#custom">02　站名与场景</a>
-        <a href="#writing">03　文章与代码</a>
-        <a href="#examples">04　短代码实作</a>
-        <a href="#bar">05　被炉与调酒台</a>
-        <a href="#catalog">06　配方图鉴</a>
-        <a href="#faq">07　常见问题</a>
+        <a href="#about">03　关于页</a>
+        <a href="#writing">04　文章与代码</a>
+        <a href="#examples">05　短代码实作</a>
+        <a href="#bar">06　被炉与调酒台</a>
+        <a href="#radio">07　日夜电台</a>
+        <a href="#catalog">08　配方图鉴</a>
+        <a href="#faq">09　常见问题</a>
       </nav>
       <div class="pages">
         <section id="install">
@@ -130,6 +132,42 @@ description = '观星、写代码和野外记录。'
   weight = 10
   [menus.main.params]
     en = 'Journal'</code></pre>
+        </section>
+        <section id="about">
+          <h2>独立 About 页</h2>
+          <p>新建 <code>content/about.md</code>。已有关于页只需在文章头加入 <code>layout = "about"</code>，原来的正文可以保留。下面的菜单项按需添加。每个二级标题开启一章，图片、链接与短码的写法和文章相同。</p>
+          <pre><code>+++
+title = "关于"
+layout = "about"
+[menus.main]
+  identifier = "about"
+  weight = 40
++++
+
+## 关于我
+
+在这里写下自我介绍。
+
+## 关于本站
+
+这里会记录些什么？</code></pre>
+          <h3>站长资料与「请我喝一杯」</h3>
+          <p>把下面两节合并到站点的 <code>hugo.toml</code>。资料卡默认沿用首页的站长名与社交链接，设 <code>social = []</code> 可隐藏链接。要显示头像，把图片放进 <code>static/images/</code>，取消对应行的注释并核对文件名。</p>
+          <pre><code>[params.about]
+  view = "joinery"
+  # avatar = "images/avatar.webp"
+  widgets = ["toc", "drink"]
+  motion = true
+  readingLight = true
+
+[params.about.drink]
+  enabled = true
+  placement = "auto"
+  coaster = true
+  recipes = [{ mix = "111", name = "三色日落", reply = "干杯！" }]</code></pre>
+          <p>选满三份果味，调好后按按钮递出，或把杯子拖向头像。<code>mix</code> 的三位数字依次代表樱桃、柠檬、薄荷的份数。各放一份就能看到示例里的自定义回应。<code>placement = "toggle"</code> 让读者点击邀请后再展开，<code>"open"</code> 让操作区常驻。设 <code>enabled = false</code> 可关闭互动。</p>
+          <h3>阅读与动效</h3>
+          <p>默认的「榫合」随站点切换日夜配色。章题进入视野时动一次，点击头像旁的星星，或用 Tab 聚焦后按 Enter 可以重播。<code>readingLight = false</code> 单独关闭正文光带，<code>motion = false</code> 或系统的「减少动态效果」可切换为静态展示。关闭 JavaScript 仍能阅读正文和目录。</p>
         </section>
         <section id="writing">
           <h2>文章与代码</h2>
@@ -279,14 +317,20 @@ searchExcerptLength = 240</code></pre>
             <li>调制方式默认调和。点「烈摇」切换，冰与陈化分别设置。配方没对上时，酒保会端出「乱七八糟的饮品」。只有这杯酒的弹窗带故障色，收起对白就能接着调整原料。</li>
             <li>点「重置」清空原料并还原默认配色。昼夜模式独立切换。读者的选择保存在当前浏览器。</li>
           </ul>
-          <h3 id="radio">页脚电台和备案信息</h3>
+        </section>
+        <section id="radio">
+          <h2>午后电台与深夜电台</h2>
+          <p>桌面电台停靠在页脚上方。屏宽不超过 900 px 时，点导航栏的音柱图标展开。正文滚动 32 px 后电台自动收起，单独滚动歌单不会触发收起。按 Esc 或点击外部也能收起，播放不中断。</p>
+          <p>要隐藏电台和入口，在站点 <code>hugo.toml</code> 的 <code>[params]</code> 下设置 <code>enableJukebox = false</code>。</p>
+          <h3>页脚备案信息</h3>
           <p>在站点 <code>hugo.toml</code> 已有的 <code>[params]</code> 下设置备案号。两项独立显示，可以只填一项，也可以同时填写。都留空就隐藏备案行。</p>
           <pre><code>  icp = ""
   icpURL = "https://beian.miit.gov.cn/"
   moeICP = ""
   moeICPURL = ""</code></pre>
           <p><code>icp</code> 填完整的工信部备案号。<code>moeICP</code> 可以填带引号的数字或完整的「萌ICP备…号」。主题会自动生成<a href="https://icp.gov.moe/20190000.html">萌国备案详情页</a>链接，需要自定义地址时再填 <code>moeICPURL</code>。</p>
-          <p>电台停在页脚上方，收起后继续播放。没有音源时只有静音演示。在文件末尾添加下列歌单，每首歌重复一段。日夜分别优先用 <code>day</code> 和 <code>night</code>，缺少时用共用的 <code>tracks</code>。如要始终共用，只填最后一组。</p>
+          <h3>歌单与播放器</h3>
+          <p>没有音源时只有静音演示。在文件末尾添加下列歌单，每首歌重复一段。日夜分别优先用 <code>day</code> 和 <code>night</code>，缺少时用共用的 <code>tracks</code>。如要始终共用，只填最后一组。</p>
           <pre><code>[[params.radio.night]]
   title = "深夜选曲"
   artist = "演奏者"
@@ -297,7 +341,8 @@ searchExcerptLength = 240</code></pre>
 [[params.radio.tracks]]
   title = "日夜共用"
   src = "https://example.org/shared.mp3"</code></pre>
-          <p>请换成你有权使用且浏览器支持的 HTTPS 音频直链、直播流或相对 <code>static/</code> 的音频路径。链接会公开，请勿嵌入密钥。音乐平台的分享页可用文章内的 <code>music</code> 短代码。点击播放才请求音源，切换页面会停止播放。</p>
+          <p>请换成你有权使用且浏览器支持的 HTTPS 音频直链、直播流或相对 <code>static/</code> 的音频路径。链接会公开，请勿嵌入密钥。音乐平台的分享页可用文章内的 <code>music</code> 短代码。使用 <code>src</code> 时，点击播放才请求音源，切换页面会停止播放。</p>
+          <p>使用网易云内嵌播放器时，把对应条目的 <code>src</code> 换成 <code>netease</code>，值填带引号的数字 ID。<code>type</code> 可填 <code>"song"</code>（默认）、<code>"playlist"</code> 或 <code>"album"</code>。展开电台后才加载播放器，在播放器内点播放，按电台的弹出键可停止并卸载。</p>
           <p>站长可用 <code>enableMixer</code> 与 <code>enableJukebox</code> 分别控制调酒台和电台。电台需要读者主动播放。对白文案与配方数据在 <code>assets/js/quotes.js</code> 和 <code>assets/js/drinks.js</code>。</p>
         </section>
         <section id="catalog">
