@@ -20,15 +20,16 @@
   <a class="lang-link" lang="en" hreflang="en" href="en/index.html">English</a></div></header>
   <main class="wrap" id="top">
     <div class="hero">
-      <span>HUGO THEME &nbsp;/&nbsp; FIELD GUIDE</span>
+      <span>HUGO THEME &nbsp;/&nbsp; FIELD GUIDE · v0.1.0-beta.1</span>
       <h1>从一间小酒馆开始</h1>
       <p>搭好博客，换上自己的招牌，再调一杯酒。</p>
       <a href="#install">安装主题</a><a href="#catalog">配方图鉴 ↓</a>
     </div>
     <div class="project-links">
+      <a href="settings/index.html">配置速查 ↗</a>
       <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT">GitHub 主题仓库 ↗</a>
-      <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/archive/refs/heads/main.zip">下载 ZIP</a>
-      <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/blob/main/exampleSite/hugo.toml">配置示例</a>
+      <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/archive/refs/tags/v0.1.0-beta.1.zip">下载 ZIP</a>
+      <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/blob/v0.1.0-beta.1/exampleSite/hugo.toml">配置示例</a>
       <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/discussions">参与讨论</a>
       <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/issues/new/choose">报告问题</a>
     </div>
@@ -47,11 +48,13 @@
       <div class="pages">
         <section id="install">
           <h2>安装与预览</h2>
+          <a class="setting-jump" href="settings/index.html#base">从空站到第一篇文章 ↗</a>
           <p>除官方美术素材外，主题自带的默认美术素材均由 AI 生成。官方素材的权利归相应权利人所有。</p>
           <p>GlitchCT 是 Hugo 主题。已有博客只需要把主题装进 <code>themes/GlitchCT/</code>，再在<strong>站点自己的配置文件</strong>里启用它。保留原有的域名、文章和站点设置。首次使用 Hugo 时，可先用 <code>hugo new site my-blog</code> 创建站点。</p>
           <h3>1 · 放入主题目录</h3>
-          <p>使用 Hugo Extended 0.158.0 或更新版本。下载 ZIP 后将解压出的 <code>hugo-theme-Glitch_CT-main</code> 目录改名为 <code>GlitchCT</code>，确认 <code>layouts/</code> 就在它下面。也可以在已用 Git 管理的站点根目录运行以下命令。</p>
-          <pre><code>git submodule add https://github.com/Dana0000110/hugo-theme-Glitch_CT.git themes/GlitchCT</code></pre>
+          <p>使用 Hugo Extended 0.158.0 或更新版本。下载 ZIP 后将解压出的 <code>hugo-theme-Glitch_CT-0.1.0-beta.1</code> 目录改名为 <code>GlitchCT</code>，确认 <code>layouts/</code> 就在它下面。也可以在已用 Git 管理的站点根目录运行以下命令。</p>
+          <pre><code>git submodule add https://github.com/Dana0000110/hugo-theme-Glitch_CT.git themes/GlitchCT
+git -C themes/GlitchCT checkout v0.1.0-beta.1</code></pre>
           <p>主题大部分代码和文档由 AI 生成。欢迎用示例站测试，带着想要的效果来<a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/discussions">讨论配置</a>。反馈前请移除私人链接和密钥。项目原创部分的授权条件见 <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/blob/main/LICENSE">MITNC-1.0</a>。</p>
           <p>先体验示例站，可在主题目录运行 <code>hugo server --source exampleSite --themesDir ../..</code>。用自己的站点时，按需合并配置，保留你的域名和文章。</p>
           <pre><code>my-blog/
@@ -92,6 +95,7 @@
         </section>
         <section id="custom">
           <h2>站名与场景</h2>
+          <a class="setting-jump" href="settings/index.html#identity">首页字段和覆盖顺序 ↗</a>
           <p>导航栏与首图默认读站点的 <code>title</code>。在 <code>content/_index.md</code> 里写入两种模式的介绍和页脚信息。正文会成为夜间简介，日间没有单独填写时沿用这段文字。</p>
           <pre><code>+++
 title = '星轨手记'
@@ -146,6 +150,7 @@ description = '观星、写代码和野外记录。'
         </section>
         <section id="about">
           <h2>独立 About 页</h2>
+          <a class="setting-jump" href="settings/index.html#profile">头像尺寸、版式和配方设置 ↗</a>
           <p>新建 <code>content/about.md</code>。已有关于页只需在文章头加入 <code>layout = "about"</code>，原来的正文可以保留。下面的菜单项按需添加。每个二级标题开启一章，图片、链接与短码的写法和文章相同。</p>
           <pre><code>+++
 title = "关于"
@@ -182,6 +187,7 @@ layout = "about"
         </section>
         <section id="writing">
           <h2>文章与代码</h2>
+          <a class="setting-jump" href="settings/index.html#post">文章头、代码和草稿设置 ↗</a>
           <p>将下面的内容保存为 <code>content/posts/first/index.md</code>。二至四级标题组成文章目录。要换封面，把图片放到文章旁边，将 <code>coverSlot = 1</code> 改为 <code>cover = 'sky.jpg'</code>。内置封面可以选 1 至 4，也可以留空自动选取。</p>
           <pre><code>+++
 title = '第一夜观测'
@@ -300,6 +306,7 @@ searchExcerptLength = 240</code></pre>
         </section>
         <section id="examples">
           <h2>短代码实作</h2>
+          <a class="setting-jump" href="settings/index.html#typeit">打字机参数与第三方播放器 ↗</a>
           <p><strong><a href="icons/index.html">打开图标查询 ↗</a></strong>　输入名称或缩写，点击图标即可复制带反引号的 Markdown。</p>
           <p>从一张吧台照片开始，让读者翻相册、展开提示，最后按响呼叫铃。每节都能直接试用，也能复制对应的 Markdown。示例页右上角可以切换日夜配色。</p>
           <p><strong><a href="shortcodes/index.html">打开 Glitch_CT 短代码使用指南 ↗</a></strong></p>
@@ -317,6 +324,7 @@ searchExcerptLength = 240</code></pre>
         </section>
         <section id="bar">
           <h2>被炉与调酒台</h2>
+          <a class="setting-jump" href="settings/index.html#switches">分别开启调酒台、被炉和电台 ↗</a>
           <p>白天点一下「被炉一角」里的 Fore，它会从主栏目中挑一篇文章。点标题打开，再摸一次换一篇。推荐会跳过当前文章，一轮内不重复。切换日夜不会清掉当前页的推荐和配料。</p>
           <p>用 <code>catName</code> 给猫改名，默认是 Fore。设 <code>enableCat = false</code> 隐藏被炉，省略时跟随 <code>enableMixer</code>。只想留下猫，可以显式启用 <code>enableCat</code> 并关闭 <code>enableMixer</code>。</p>
           <h3>夜间调酒</h3>
@@ -331,6 +339,7 @@ searchExcerptLength = 240</code></pre>
         </section>
         <section id="radio">
           <h2>午后电台与深夜电台</h2>
+          <a class="setting-jump" href="settings/index.html#radio">看一份日夜双歌单示例 ↗</a>
           <p>桌面电台停靠在页脚上方。屏宽不超过 900 px 时，点导航栏的音柱图标展开。正文滚动 32 px 后电台自动收起，单独滚动歌单不会触发收起。按 Esc 或点击外部也能收起，播放不中断。</p>
           <p>要隐藏电台和入口，在站点 <code>hugo.toml</code> 的 <code>[params]</code> 下设置 <code>enableJukebox = false</code>。</p>
           <h3>页脚备案信息</h3>
@@ -530,6 +539,7 @@ searchExcerptLength = 240</code></pre>
         </section>
         <section id="faq">
           <h2>常见问题</h2>
+          <a class="setting-jump" href="settings/index.html#upgrade">升级与回退步骤 ↗</a>
           <details><summary>首页没有文章或找不到搜索按钮</summary><p>检查文章未标记为草稿，发布日期没有晚于构建时间。将站点顶层的 <code>mainSections</code> 指向真实目录，例如 <code>['posts', 'notes']</code>。首页输出必须含 JSON，构建后检查 <code>index.json</code>，通过本地 HTTP 服务或部署网址打开，再按 Ctrl / ⌘ + K 搜索。</p></details>
           <details><summary>日夜模式如何跟随系统？</summary><p>日夜模式跟随系统配色，系统切换时页面会同步更新。点击导航栏的太阳或月亮可在当前标签页临时切换，再点一次就恢复跟随。系统配色改变时，临时选择也会自动结束。扫描线由 <code>enableCRT</code> 控制。</p></details>
           <details><summary>子路径部署后样式或图片失效</summary><p>确保 <code>baseURL</code> 包含完整子路径和末尾斜线，例如 <code>https://example.org/blog/</code>。站点图标和首图配置使用相对路径，不加开头的斜线。检查 Hugo 使用了 Extended 版本。</p></details>

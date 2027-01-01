@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>配置速查与操作指南 · GlitchCT v0.1.0-beta.1</title>
+  <script src="../appearance.js"></script>
+  <link rel="stylesheet" href="../manual.css">
+  <link rel="stylesheet" href="../settings/settings.css">
+  <script defer src="../settings/settings.js"></script>
+  <link rel="alternate" hreflang="en" href="../en/settings/index.html">
+</head>
+<body>
+  <header><div class="wrap">
+    <a class="brand" href="../index.html">Glitch<span>CT</span></a>
+    <a href="../index.html">主题手册</a>
+    <a href="../shortcodes/index.html">短码实作</a>
+    <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT">GitHub ↗</a>
+    <a class="lang-link" hreflang="en" href="../en/settings/index.html">English</a>
+  </div></header>
+  <main class="wrap" id="top">
+    <div class="guide-head">
+      <a class="edition" href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/tree/v0.1.0-beta.1">GlitchCT &nbsp; v0.1.0-beta.1 ↗</a>
+      <h1>配置速查与操作指南</h1>
+      <p>从第一篇文章开始，或按设置名查找示例。各段配置可单独使用，合并到已有文件时只补需要的键。</p>
+      <div class="lookup" hidden>
+        <label for="lookup">查设置</label>
+        <input id="lookup" type="search" placeholder="搜索配置项或功能，如 toc、头像、评论" autocomplete="off">
+        <button type="button" id="clear">清空</button>
+        <output for="lookup" id="matches" aria-live="polite"></output>
+      </div>
+    </div>
+    <div class="layout">
+      <nav aria-label="设置目录">
+        <a href="#start">01　从空站到第一篇</a>
+        <a href="#home">02　首页、导航与页脚</a>
+        <a href="#writing">03　文章、归档与搜索</a>
+        <a href="#about">04　关于页与碰杯</a>
+        <a href="#extras">05　日夜互动与评论</a>
+        <a href="#shortcodes">06　短码与媒体</a>
+        <a href="#update">07　扩展、升级与排错</a>
+      </nav>
+      <div class="pages">
+        <p id="empty" hidden>没有匹配项。可以尝试缩短关键词，或打开 <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/blob/v0.1.0-beta.1/exampleSite/hugo.toml">完整配置示例</a>。</p>
+        <section id="start">
+          <h2>从空站到第一篇</h2>
+          <div class="topic" id="install">
+            <h3><a href="#install">从零建站</a></h3>
+            <p>先运行 <code>hugo version</code>，确认有 <code>extended</code>。最低声明 0.158.0，实测 0.165.0。下面的命令适合已安装 Git 的新博客。已有博客从最后两行开始，主题已安装时跳过这一步。</p>
+            <div class="snippet" data-kind="shell">
+              <div class="file"><span>终端 · 站点目录</span></div>
+              <pre><code>hugo new site my-blog
+cd my-blog
+git init
+git submodule add https://github.com/Dana0000110/hugo-theme-Glitch_CT.git themes/GlitchCT
+git -C themes/GlitchCT checkout v0.1.0-beta.1</code></pre>
+            </div>
+            <p>没有 Git 时解压下载的 ZIP，改名后确认路径为 <code>my-blog/themes/GlitchCT/theme.toml</code>。可先在主题目录运行 <code>hugo server --source exampleSite --themesDir ../..</code>，单独看示例站。</p>
+          </div>
+          <div class="topic" id="base">
+            <h3><a href="#base">只合并需要的键</a></h3>
+            <p>在博客根目录编辑 <code>hugo.toml</code> 或已有的 <code>config.toml</code>。新站可参考下面的最小组合。保留原有 <code>baseURL</code> 和站名，所有顶层键写在第一个表头之前。已有 <code>[params]</code> 时，把选项写进那个表，避免重复声明。</p>
+            <div class="snippet" data-kind="toml">
+              <div class="file"><span>hugo.toml</span></div>
+              <pre><code>baseURL = 'https://example.org/blog/'
+title = 'Night Notes'
+theme = 'GlitchCT'
+locale = 'zh-CN'
+hasCJKLanguage = true
+enableEmoji = true
+mainSections = ['posts']
+
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+
+[markup.highlight]
+  noClasses = false
+  lineNos = true</code></pre>
+            </div>
+            <p><code>baseURL</code> 包含部署子路径和结尾斜杠。<code>locale</code> 设置页面语言标记，界面切换只显示已有译文。<code>hasCJKLanguage</code> 影响中日韩字数及摘要，<code>enableEmoji</code> 可用 <code>:smile:</code>。只有 <code>theme</code> 是启用本主题必须添加的键。先试用时不必复制整份示例配置。</p>
+            <a class="more" href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/blob/v0.1.0-beta.1/exampleSite/hugo.toml">逐行注释的示例站配置 ↗</a>
+          </div>
+          <div class="topic" id="new">
+            <h3><a href="#new">新建草稿与发布检查</a></h3>
+            <p>以下命令在博客根目录运行。已有同名文件就跳过对应命令。<code>posts</code> 模板生成页面包，配图可放在 <code>index.md</code> 旁边。自己的 <code>archetypes/</code> 内同名模板优先。</p>
+            <div class="snippet" data-kind="shell">
+              <div class="file"><span>终端 · 站点目录</span></div>
+              <pre><code>hugo new content posts/first/index.md
+hugo new content --kind about about.md
+hugo server -D</code></pre>
+            </div>
+            <p>按终端给出的地址打开 <code>/posts/first/</code> 和 <code>/about/</code>。确认后逐篇将 <code>draft</code> 改成 <code>false</code>，检查日期，停掉预览再执行 <code>hugo --minify</code>。只发布生成目录 <code>public/</code> 的内容。新安装的 Hugo 站点不会自动包含主题示例文章。</p>
+          </div>
+          <div class="topic" id="where">
+            <h3><a href="#where">设置没有生效？检查覆盖顺序</a></h3>
+            <p>首页与页脚会先读 <code>content/_index.md</code> 的 <code>[params]</code>，再读站点同名参数。文章署名先用文章头的 <code>author</code>，再用站点 <code>params.authorName</code>。如果页脚的名字变了，文章署名没变，请检查这两处。About 的 <code>name</code> 又能单独覆盖首页站长名。</p>
+            <p>文章头可覆盖 <code>toc</code>、<code>headingLinks</code>、<code>codeCollapsed</code>、<code>copyLink</code>、<code>mermaid</code> 等阅读选项。<code>enableMixer</code>、<code>enableCat</code>、<code>enableJukebox</code> 和 <code>params.giscus</code> 从站点配置读取。文章头的 <code>[params]</code> 不会替换这些全站开关。</p>
+          </div>
+        </section>
+        <section id="home">
+          <h2>首页、导航与页脚</h2>
+          <div class="topic" id="identity">
+            <h3><a href="#identity">站名、简介与站长资料</a></h3>
+            <p>导航左侧优先显示 <code>brand</code>，页脚用 <code>authorName</code>，两者缺省时回退站点 <code>title</code>。<code>description</code> 作为简介与分享摘要的后备。下面的介绍适合写在站点配置中。示例站已有首页参数时，也可在首页里直接改。</p>
+            <div class="snippet" data-kind="toml">
+              <div class="file"><span>hugo.toml</span></div>
+              <pre><code>[params]
+  brand = 'Observatory'
+  authorName = 'Editor'
+  description = 'Notes from the hill'
+  dayLabel = 'DAY'
+  nightLabel = 'NIGHT'
+  dayIntro = '白天整理昨晚的记录。'
+  nightIntro = '今晚一起看星星。'
+  dayIntroEn = 'Sorting last night’s notes.'
+  nightIntroEn = 'Let’s look at the stars.'
+  footerQuote = 'Look up.'</code></pre>
+            </div>
+            <p><code>nightIntro</code> 为空时取首页正文，接着回退到简介。<code>dayIntro</code> 为空时沿用夜间文字。<code>dayIntroEn</code> 和 <code>nightIntroEn</code> 供英文界面使用。示例站的名字和文字也在 <code>exampleSite/content/_index.md</code> 里。</p>
+          </div>
+          <div class="topic" id="images">
+            <h3><a href="#images">首图、图标与 404</a></h3>
+            <p>新场景图放 <code>assets/images/</code>，头像、站标等原样输出的文件放 <code>static/images/</code>。下面的路径都从 <code>images/</code> 开始。先准备文件再改配置。首页建议使用主体靠右的 3∶1 横图，404 页主体靠左，窄屏会裁掉部分边缘。</p>
+            <div class="snippet" data-kind="toml">
+              <div class="file"><span>hugo.toml</span></div>
+              <pre><code>[params]
+  logo = 'images/logo.svg'
+  favicon = 'images/favicon.ico'
+
+[params.hero]
+  enabled = true
+  title = 'Night Notes'
+  dayImage = 'images/room.webp'
+  nightImage = 'images/counter.webp'
+  showTitle = true
+  showActions = true
+  showClock = true
+
+[params.notFound]
+  dayImage = 'images/lost-day.webp'
+  nightImage = 'images/lost-night.webp'</code></pre>
+            </div>
+            <p>四个布尔项默认都开启。<code>enabled</code> 控制首图整体，其他三项只控制大标题、操作按钮和本地时间。标题默认取站名。<code>showActions = false</code> 只隐藏首图按钮，页脚电台仍由 <code>enableJukebox</code> 控制。省略背景路径即可用内置图。</p>
+          </div>
+          <div class="topic" id="nav">
+            <h3><a href="#nav">菜单为什么只剩一个链接？</a></h3>
+            <p>未定义菜单时自动列出顶层栏目。添加第一项后，所有想保留的入口都要显式列出。每项重复一个 <code>[[menus.main]]</code>。<code>pageRef</code> 指向已有内容，数值权重越小越靠前，<code>en</code> 用于英文标签。</p>
+            <div class="snippet" data-kind="toml">
+              <div class="file"><span>hugo.toml</span></div>
+              <pre><code>[[menus.main]]
+  identifier = 'posts'
+  name = '文章'
+  pageRef = '/posts'
+  weight = 10
+  [menus.main.params]
+    en = 'Posts'
+
+[[menus.main]]
+  identifier = 'about'
+  name = '关于'
+  pageRef = '/about'
+  weight = 20
+  [menus.main.params]
+    en = 'About'</code></pre>
+            </div>
+            <p>可显示内置图标的标识符为 <code>home</code>、<code>posts</code>、<code>tags</code>、<code>categories</code>、<code>about</code>、<code>friends</code>。菜单不会自动创建目标页。About 的菜单项也可在文章头 <code>[menus.main]</code> 中定义，两处择一。</p>
+          </div>
+          <div class="topic" id="footer">
+            <h3><a href="#footer">公开链接、署名与备案</a></h3>
+            <p>只填愿意公开的内容。网站写完整 HTTPS 地址，<code>email</code> 不带 <code>mailto:</code>。主页输出包含 RSS 时自动显示订阅图标。<code>licenseName</code> 控制页脚，<code>license</code> 控制文章末尾的文字，二者可共用 <code>licenseURL</code>。</p>
+            <div class="snippet" data-kind="toml">
+              <div class="file"><span>hugo.toml</span></div>
+              <pre><code>[params]
+  github = 'https://github.com/example'
+  steam = 'https://steamcommunity.com/id/example'
+  bilibili = 'https://space.bilibili.com/0000'
+  email = 'hello@example.org'
+  licenseName = 'Site terms'
+  license = 'Article terms'
+  licenseURL = 'https://example.org/terms/'
+  icp = ''
+  icpURL = 'https://beian.miit.gov.cn/'
+  moeICP = ''
+  moeICPURL = ''</code></pre>
+            </div>
+            <p><code>icp</code> 接受完整备案号，<code>moeICP</code> 接受带引号的数字或完整萌备号。两者独立，填一项显示一项。数字用引号保留前导零。<code>moeICPURL</code> 留空时根据编号生成详情链接。</p>
+          </div>
+        </section>
+        <section id="writing">
+          <h2>文章、归档与搜索</h2>
+          <div class="topic" id="search">
+            <h3><a href="#search">如何让旧栏目出现在首页和搜索中？</a></h3>
+            <p><code>mainSections</code> 填 <code>content/</code> 下的栏目名，控制首页、搜索和猫咪荐文。站点只有 <code>content/posts/</code> 时删去 <code>articles</code>。首页输出要保留 <code>HTML</code>，添加 <code>JSON</code> 才会显示搜索，添加 <code>RSS</code> 开启订阅。</p>
+            <div class="snippet" data-kind="toml">
+              <div class="file"><span>hugo.toml</span></div>
+              <pre><code>mainSections = ['posts', 'articles']
+
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+
+[pagination]
+  pagerSize = 10
+
+[params]
+  homePageSize = 6
+  archivePageSize = 24
+  archiveView = 'years'
+  searchExcerptLength = 240</code></pre>
+            </div>
+            <p>默认归档视图为 <code>cards</code>，<code>years</code> 会在第一页一次列出该栏目或标签的所有公开文章。两个独立分页数省略或设为 0 时沿用 <code>pagerSize</code>。按 Ctrl 或 ⌘ 加 K 搜索，默认额外索引 240 个正文字符，设成 0 后仍搜标题、摘要、分类和标签。每篇只返回一次。搜索不见了就检查站点根路径的 <code>index.json</code>。</p>
+          </div>
+          <div class="topic" id="post">
+            <h3><a href="#post">文章头、封面和分享预览</a></h3>
+            <p>新建 <code>content/posts/first/index.md</code>，把 <code>cover.webp</code> 放在同一目录。文章头写在两行 <code>+++</code> 之间。没有封面时删掉 <code>cover</code>，可用 <code>coverSlot = 1</code> 选择第 1 到第 4 张内置图，省略则自动选择。</p>
+            <div class="snippet" data-kind="md">
+              <div class="file"><span>Markdown</span></div>
+              <pre><code>+++
+title = 'First light'
+date = 2025-08-08
+lastmod = 2025-08-10
+draft = false
+author = 'Editor'
+description = 'Notes from the first observation.'
+categories = ['Field notes']
+tags = ['Stars', 'Sky']
+cover = 'cover.webp'
+toc = true
++++
+
+## First observation
+
+A clear sky.</code></pre>
+            </div>
+            <p>外链分享图先查文章的 <code>shareImage</code>、<code>cover</code>、<code>featuredImage</code>、<code>featuredImagePreview</code>，最后查站点的 <code>params.shareImage</code>。检查生成页的 <code>og:image</code> 是否能从站外打开。<code>responsiveImages</code> 默认开启，为可处理的本地位图生成多种宽度，远程图片保持原地址。</p>
+          </div>
+          <div class="topic" id="visibility">
+            <h3><a href="#visibility">草稿、隐藏与单独排除</a></h3>
+            <p>尚未准备公开的内容用 <code>draft = true</code>，预览时加 <code>-D</code>。要构建可通过直链访问的文章，在文章头用下面的组合。隐藏不提供密码保护，知道 URL 的人仍能读到。不要把私密内容放在公开仓库里。</p>
+            <div class="snippet" data-kind="front">
+              <div class="file"><span>文章头 · +++ 内</span></div>
+              <pre><code>draft = false
+hidden = true</code></pre>
+            </div>
+            <p><code>hidden</code> 排除列表、搜索、荐文、订阅、站点地图和前后篇。只想局部隐藏时去掉它，再选 <code>hiddenFromHomePage</code>（仅首页）、<code>hiddenFromSearch</code>（仅站内搜索）或 <code>hiddenFromSearchEngines</code>（noindex 并移出站点地图）。这些开关可以组合，建议用一次全新构建验证。</p>
+          </div>
+          <div class="topic" id="code">
+            <h3><a href="#code">目录、代码折叠与高亮</a></h3>
+            <p>下面是一套阅读设置。<code>toc</code> 默认开启，目录取二至四级标题的写法见下。<code>headingLinks</code> 控制标题锚点，<code>copyLink</code> 控制文末复制按钮。<code>noClasses = false</code> 让夜间 Monokai 和白天的暖色高亮随日夜切换。</p>
+            <div class="snippet" data-kind="toml">
+              <div class="file"><span>hugo.toml</span></div>
+              <pre><code>[params]
+  toc = true
+  headingLinks = true
+  copyLink = true
+  codeCollapsed = false
+  mermaid = true
+  responsiveImages = true
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 4
+  ordered = false
+
+[markup.highlight]
+  noClasses = false
+  lineNos = true
+  style = 'monokai'</code></pre>
+            </div>
+            <p><code>codeCollapsed</code> 默认关闭。先看站点选项，再看文章头，最后由单个围栏的 <code>collapsed</code> 属性决定。<code>mermaid = false</code> 让图表围栏只显示源码。窄屏点正文上方目录选章节，Esc 收起。</p>
+          </div>
+          <div class="topic" id="fence">
+            <h3><a href="#fence">让一段长代码默认收起</a></h3>
+            <p>把属性放在语言名后面。标题、自动换行和初始收起彼此独立。文章全局收起时，可用 <code>collapsed=false</code> 让示例保持打开。</p>
+            <div class="snippet" data-kind="md">
+              <div class="file"><span>Markdown</span></div>
+              <pre><code>```python {title="hello.py" wrap=true collapsed=true}
+print("Hello, GlitchCT")
+```</code></pre>
+            </div>
+            <a class="more" href="../shortcodes/index.html#mermaid">查看流程图示例 ↗</a>
+          </div>
+          <div class="topic" id="math">
+            <h3><a href="#math">数学公式</a></h3>
+            <p>把下面的分隔符配置放入站点配置。保留 TOML 单引号，反斜杠会原样传递。行内写 <code>$E=mc^2$</code>，独立公式把 <code>$$</code> 放在公式上下两行。公式由 Hugo 构建为 MathML。</p>
+            <div class="snippet" data-kind="toml">
+              <div class="file"><span>hugo.toml</span></div>
+              <pre><code>[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [['\[', '\]'], ['$$', '$$']]
+    inline = [['\(', '\)'], ['$', '$']]</code></pre>
+            </div>
+          </div>
+        </section>
+        <section id="about">
+          <h2>关于页与碰杯</h2>
+          <div class="topic" id="profile">
+            <h3><a href="#profile">换头像、切换布局</a></h3>
+            <p>在独立页文章头写 <code>layout = "about"</code>，用二级标题分章，文字图片仍写在 Markdown 里。下列字段写进站点的 <code>hugo.toml</code>。头像使用 <code>static/images/avatar.webp</code> 或公开的 HTTPS 地址。省略头像会隐藏图片。</p>
+            <div class="snippet" data-kind="toml">
+              <div class="file"><span>hugo.toml</span></div>
+              <pre><code>[params.about]
+  view = 'joinery'
+  profile = 'auto'
+  chooser = false
+  name = 'Editor'
+  avatar = 'images/avatar.webp'
+  role = '站长'
+  roleEn = 'Author'
+  intro = '欢迎坐坐。'
+  introEn = 'Welcome.'
+  showProfile = true
+  showTitle = true
+  showIntro = true
+  scene = true
+  motion = true
+  readingLight = true
+  widgets = ['toc', 'drink']
+  tocTitle = '目录'</code></pre>
+            </div>
+            <p><code>view</code> 选择榫合 <code>joinery</code>、像素徽章 <code>pixels</code>、刻度 <code>ticks</code>、光圈 <code>focus</code>。<code>profile</code> 接受自动 <code>auto</code>、横向 <code>letter</code> 或侧栏 <code>portrait</code>。<code>chooser</code> 仅本地开发时生效。<code>scene</code> 隐藏或显示背景，场景默认继承首页，也能单独指定 <code>dayImage</code>、<code>nightImage</code>。<code>motion</code> 关闭章题动效，<code>readingLight</code> 只控制光圈及榫合的阅读光带。</p>
+          </div>
+          <div class="topic" id="dimensions">
+            <h3><a href="#dimensions">调整名片、链接与宽度</a></h3>
+            <p>把下面的字段合并进已有的 <code>[params.about]</code>。默认继承首页的社交链接。改为 <code>social = []</code> 只隐藏 About 的链接。每个自定义链接都需要 <code>label</code> 和 <code>url</code>，图标名可在图标查询页查。</p>
+            <div class="snippet" data-kind="toml">
+              <div class="file"><span>hugo.toml</span></div>
+              <pre><code>[params.about]
+  maxWidth = 1180
+  avatarSize = 144
+  nameSize = 86
+  social = [{ label = 'GitHub', icon = 'github', url = 'https://github.com/example' }]</code></pre>
+            </div>
+            <p>仅桌面应用尺寸覆盖，单位为 px。页面宽度限制在 900–1600，头像为 64–224，姓名字号为 36–144。资料区、站名和简介可分别用 <code>showProfile</code>、<code>showTitle</code>、<code>showIntro</code> 隐藏。省略 <code>intro</code> 时沿用 <code>dayIntro</code>。</p>
+          </div>
+          <div class="topic" id="drink">
+            <h3><a href="#drink">开启互动并写一条自定义回应</a></h3>
+            <p>同时满足两项条件才会显示互动。<code>widgets</code> 包含 <code>drink</code>，并且 <code>[params.about.drink]</code> 明确开启。<code>placement = 'auto'</code> 随资料布局，<code>open</code> 常驻，<code>toggle</code> 点击邀请才展开。保留资料区才能看到邀请按钮。</p>
+            <div class="snippet" data-kind="toml">
+              <div class="file"><span>hugo.toml</span></div>
+              <pre><code>[params.about]
+  widgets = ['toc', 'drink']
+
+[params.about.drink]
+  enabled = true
+  placement = 'auto'
+  coaster = true
+  title = '请我喝一杯'
+  titleEn = 'Mix me a drink'
+  label = 'FRUIT MIX'
+  prompt = '选择三份果味。'
+  promptEn = 'Pick three flavors.'
+  berry = '樱桃'
+  lemon = '柠檬'
+  mint = '薄荷'
+  colors = ['#ff497d', '#ffbe38', '#42d7a3']
+  recipes = [
+    { mix = '021', name = '晴天', nameEn = 'Clear', color = '#9ed14b', reply = '干杯！', replyEn = 'Cheers!' }
+  ]</code></pre>
+            </div>
+            <p><code>mix</code> 三位数字依次代表樱桃、柠檬、薄荷，合计为 3。用字符串保留开头的零。试放两份柠檬、一份薄荷，调好后按按钮递出或拖向头像，收到回应后可保存杯垫。<code>coaster = false</code> 隐藏保存功能。这里的配方独立于夜间侧栏的酒单。</p>
+            <a class="more" href="../index.html#about">完整 About 示例 ↗</a>
+          </div>
+        </section>
+        <section id="extras">
+          <h2>日夜互动与评论</h2>
+          <div class="topic" id="switches">
+            <h3><a href="#switches">只想保留白天的猫？</a></h3>
+            <p>初次访问跟随系统外观。手动切换后在当前标签页保留选择，切回与系统一致的模式即可恢复跟随。<code>enableCRT</code> 只设扫描线初始状态。以下示例保留日间被炉和电台，关闭夜间调酒台。</p>
+            <div class="snippet" data-kind="toml">
+              <div class="file"><span>hugo.toml</span></div>
+              <pre><code>[params]
+  enableCRT = false
+  enableMixer = false
+  enableCat = true
+  enableJukebox = true
+  catName = 'Fore'
+  bartender = 'Bartender'</code></pre>
+            </div>
+            <p>默认 <code>enableMixer</code> 和 <code>enableJukebox</code> 开启，省略 <code>enableCat</code> 时它跟随 <code>enableMixer</code>。被炉从主栏目荐文。<code>catName</code> 与 <code>bartender</code> 可分别改猫名和酒保称呼。About 的碰杯独立控制。</p>
+            <a class="more" href="../index.html#bar">被炉和调酒台操作 ↗</a>
+          </div>
+          <div class="topic" id="radio">
+            <h3><a href="#radio">分开设置两套电台歌单</a></h3>
+            <p>每首歌都要另起一个双中括号表。当前模式优先使用 <code>day</code> 或 <code>night</code>。该组为空时用 <code>tracks</code>。只想共用一套就只写 <code>tracks</code>。没有音源时只有静音演示。</p>
+            <div class="snippet" data-kind="toml">
+              <div class="file"><span>hugo.toml</span></div>
+              <pre><code>[[params.radio.day]]
+  title = 'Afternoon'
+  artist = 'Example'
+  src = 'audio/day.mp3'
+
+[[params.radio.night]]
+  title = 'Night'
+  netease = '0000'
+  type = 'playlist'
+
+[[params.radio.night]]
+  title = 'Late shift'
+  src = 'https://example.org/late.mp3'</code></pre>
+            </div>
+            <p><code>src</code> 填可用的直链或 <code>static/</code> 下的路径。上面的 0000 和外链均为占位值。网易云请改成带引号的数字 ID，类型为 <code>song</code>（默认）、<code>album</code> 或 <code>playlist</code>。同一条目出现两种来源时优先读 <code>src</code>。平台播放器展开才加载。手机端点导航音柱，页面滚动 32 px 后自动收起，收起保留播放。切换页面会停止。</p>
+            <a class="more" href="../index.html#radio">电台与备案指南 ↗</a>
+          </div>
+          <div class="topic" id="comments">
+            <h3><a href="#comments">Giscus 不显示或配色不对</a></h3>
+            <p>在 giscus.app 选择启用 Discussions 的公开仓库和分类，安装 Giscus 应用。将给出的 <code>data-repo</code>、<code>data-repo-id</code>、<code>data-category</code>、<code>data-category-id</code> 依次填入下方四项，全部替换后才启用。不要粘贴令牌或整段脚本。</p>
+            <div class="snippet" data-kind="toml">
+              <div class="file"><span>hugo.toml</span></div>
+              <pre><code>[params.giscus]
+  enabled = false
+  repo = 'owner/repository'
+  repoId = ''
+  category = 'Announcements'
+  categoryId = ''</code></pre>
+            </div>
+            <p>改成 <code>enabled = true</code> 后滚到文末测试。缺少任一字段时不渲染评论。一篇文章可用 <code>comments = false</code> 关闭。迁移时保留原网址路径与末尾斜杠。自定义日夜样式需要同源 HTTPS，<code>giscus/</code> 下生成的 CSS 在 HEAD 和 GET 请求中应返回 <code>Content-Type: text/css</code> 以及允许 <code>https://giscus.app</code> 或 <code>*</code> 的跨域响应头。条件不满足时用内置配色。</p>
+            <a class="more" href="https://giscus.app/">生成 Giscus 配置 ↗</a>
+          </div>
+        </section>
+        <section id="shortcodes">
+          <h2>短码与媒体</h2>
+          <div class="topic" id="typeit">
+            <h3><a href="#typeit">打完一行，删掉再写下一行</a></h3>
+            <p>在站点级 <code>[params.typeit]</code> 里设默认值，每个短码都可覆盖。时间单位为毫秒。下面的对白先输入第一句，停 1 秒逐字删除，打完第二句后再来一轮。使用纯文字，包含加粗或链接的富文本会直接显示。</p>
+            <div class="snippet" data-kind="md">
+              <div class="file"><span>Markdown</span></div>
+              <pre><code>{{&lt; typeit speed=65 deleteSpeed=30 pause=1000 breakLines=false loop=2 typoRate=0.05 &gt;}}
+Still raining.
+One more cup?
+{{&lt; /typeit &gt;}}</code></pre>
+            </div>
+            <a class="more" href="../shortcodes/index.html#typeit">试用打字效果 ↗</a>
+          </div>
+          <div class="topic" id="timing">
+            <h3><a href="#timing">打字机所有默认值</a></h3>
+            <p><code>speed</code>、<code>deleteSpeed</code> 是逐字间隔。<code>startDelay</code> 等待开场，<code>pause</code> 在行间停留。默认 <code>breakLines = true</code> 保留上一行。<code>loop</code> 可填总轮数或 true 无限循环，<code>loopDelay</code> 控制轮间等待。<code>lifeLike</code> 为速度添加细微变化。</p>
+            <div class="snippet" data-kind="toml">
+              <div class="file"><span>hugo.toml</span></div>
+              <pre><code>[params.typeit]
+  speed = 55
+  deleteSpeed = 30
+  startDelay = 0
+  pause = 1200
+  breakLines = true
+  loop = false
+  loopDelay = 1500
+  lifeLike = false
+  typoRate = 0
+  typoDelay = 350
+  typoChars = '杯盏雨伞灯光酒夜'
+  cursor = true
+  cursorChar = '▍'
+  cursorSpeed = 900
+  duration = 0
+  cursorPersist = false
+  waitUntilVisible = true</code></pre>
+            </div>
+            <p><code>typoRate</code> 为 0–1 的出错概率，错字从 <code>typoChars</code> 选取，经过 <code>typoDelay</code> 后纠正。光标由 <code>cursor</code> 控制，<code>cursorSpeed = 0</code> 常亮。<code>duration</code> 为结束后光标停留时长，-1 或 <code>cursorPersist = true</code> 常驻。默认进入视野才开始。减少动态效果时显示全文。</p>
+          </div>
+          <div class="topic" id="marks">
+            <h3><a href="#marks">行内图标、键帽与格斗指令</a></h3>
+            <p>在反引号内写反斜杠和图标名。大小写不敏感，未知名称保留为行内代码。图标查询页按 <code>/</code> 搜索，回车复制第一项。键盘编辑器可以录入组合键。摇杆从小键盘 5 出发，同时按键用加号连接。</p>
+            <div class="snippet" data-kind="md">
+              <div class="file"><span>Markdown</span></div>
+              <pre><code>`\Java` · `\LaTeX` · `\Hugo`
+
+{{&lt; kbd "Ctrl+Shift+P" &gt;}}
+
+{{&lt; FTG "623MP" &gt;}}
+
+{{&lt; FTG "214+LP+LK" &gt;}}</code></pre>
+            </div>
+            <a class="more" href="../keyboard/index.html">打开键盘与指令编辑器 ↗</a> <a class="more" href="../icons/index.html">查询图标 ↗</a>
+          </div>
+          <div class="topic" id="media">
+            <h3><a href="#media">在正文中嵌入音视频</a></h3>
+            <p>短码单独占一行，上下留白。B 站用 BV、AV 号或完整视频链接，<code>p</code> 从 1 开始，<code>t</code> 为起播秒数。YouTube 使用视频 ID，<code>start</code> 与 <code>end</code> 为秒数。下方歌单编号 0000 需替换。</p>
+            <div class="snippet" data-kind="md">
+              <div class="file"><span>Markdown</span></div>
+              <pre><code>{{&lt; bilibili id="BV1ux411J7WW" p=4 t=30 &gt;}}
+
+{{&lt; youtube id="0RKpf3rK57I" start=30 end=60 loading="lazy" &gt;}}
+
+{{&lt; music server="netease" type="playlist" id="0000" &gt;}}</code></pre>
+            </div>
+            <p><code>music</code> 的 <code>url</code> 可填网易云、Spotify、Apple Music、SoundCloud、带 list 的 YouTube 歌单分享链接或自己的音频文件。文章播放器与电台配置独立。平台是否允许加载和播放由平台决定，旧版歌词、浮窗等选项不会传给它。</p>
+            <a class="more" href="../shortcodes/index.html#music">查看播放器示例 ↗</a>
+          </div>
+          <div class="topic" id="players">
+            <h3><a href="#players">自管播放器</a></h3>
+            <p>旧的 QQ 音乐短码默认可提供原站入口。已有获准嵌入的播放器时，再用 <code>[params.music.players]</code> 配置 <code>tencent</code>、<code>kugou</code> 或 <code>kuwo</code>。下面是占位网址。</p>
+            <div class="snippet" data-kind="toml">
+              <div class="file"><span>hugo.toml</span></div>
+              <pre><code>[params.music.players]
+  tencent = 'https://player.example.org/widget'</code></pre>
+            </div>
+            <p>地址使用 HTTPS，不带查询串或锚点，主题会添加 <code>server</code>、<code>type</code> 和 <code>id</code>。请检查对方允许 iframe 嵌入。端点会出现在公开网页中，不要附加凭据。</p>
+          </div>
+        </section>
+        <section id="update">
+          <h2>扩展、升级与排错</h2>
+          <div class="topic" id="hooks">
+            <h3><a href="#hooks">升级后保留自己的样式与模板</a></h3>
+            <p>在博客的 <code>assets/css/glitchct-custom.css</code> 写覆盖样式。下面只改未调酒时的强调色。要扩展 HTML，在站点 <code>layouts/_partials/custom/</code> 新建同名文件，模板中的 <code>.</code> 为当前页面。</p>
+            <div class="snippet" data-kind="css">
+              <div class="file"><span>assets/css/glitchct-custom.css</span></div>
+              <pre><code>:root[data-mode="day"][data-cocktail-theme="default"] {
+  --cyan: #216167;
+}
+:root[data-mode="night"][data-cocktail-theme="default"] {
+  --cyan: #75e6ce;
+}</code></pre>
+            </div>
+            <p><code>head-end.html</code> 在 head 末尾，<code>content-before.html</code> 和 <code>content-after.html</code> 在文章与 About 正文前后，<code>body-end.html</code> 在 body 末尾。只添加自己信任的脚本。更新主题目录时保留这些站点文件。</p>
+          </div>
+          <div class="topic" id="upgrade">
+            <h3><a href="#upgrade">换电脑、升级与回退</a></h3>
+            <p>ZIP 安装时，先备份旧主题与本地定制，再只替换 <code>themes/GlitchCT/</code>。用 Git 子模块的博客换电脑后，先在站点根目录执行第一行。其余命令固定到本手册对应的公开测试版。先用 <code>git status</code> 确认没有遗漏本地修改。</p>
+            <div class="snippet" data-kind="shell">
+              <div class="file"><span>终端 · 站点目录</span></div>
+              <pre><code>git submodule update --init --recursive
+git -C themes/GlitchCT fetch --tags origin
+git -C themes/GlitchCT checkout v0.1.0-beta.1
+hugo server -D</code></pre>
+            </div>
+            <p>升级前用 <code>git -C themes/GlitchCT rev-parse HEAD</code> 记下旧提交。换成目标标签预览，若需回退就 checkout 旧提交。验证满意后，在博客仓库记录子模块指针。<code>git submodule update --remote -- themes/GlitchCT</code> 会跟随远端分支，可能包含尚未打标签的改动。</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap">GlitchCT &nbsp; v0.1.0-beta.1<a href="#top">返回顶部 ↑</a></footer>
+</body>
+</html>
