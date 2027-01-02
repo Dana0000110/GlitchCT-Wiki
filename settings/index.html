@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>配置速查与操作指南 · Glitch_CT v0.1.0-beta.3</title>
+  <title>配置速查与操作指南 · Glitch_CT v0.1.0-beta.4</title>
   <script src="../appearance.js"></script>
   <link rel="stylesheet" href="../manual.css">
   <link rel="stylesheet" href="../settings/settings.css">
@@ -36,7 +36,7 @@
 </header>
   <main class="wrap" id="top">
     <div class="guide-head">
-      <a class="edition" href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/releases/tag/v0.1.0-beta.3">Glitch_CT &nbsp; v0.1.0-beta.3 ↗</a>
+      <a class="edition" href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/releases/tag/v0.1.0-beta.4">Glitch_CT &nbsp; v0.1.0-beta.4 ↗</a>
       <h1>配置速查与操作指南</h1>
       <p>从第一篇文章开始，或按设置名查找示例。各段配置可单独使用，合并到已有文件时只补需要的键。</p>
       <div class="lookup" hidden>
@@ -57,7 +57,7 @@
         <a href="#update">07　扩展、升级与排错</a>
       </nav>
       <div class="pages">
-        <p id="empty" hidden>没有匹配项。可以尝试缩短关键词，或打开 <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/blob/v0.1.0-beta.3/exampleSite/hugo.toml">完整配置示例</a>。</p>
+        <p id="empty" hidden>没有匹配项。可以尝试缩短关键词，或打开 <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/blob/v0.1.0-beta.4/exampleSite/hugo.toml">完整配置示例</a>。</p>
         <section id="start">
           <h2>从空站到第一篇</h2>
           <div class="topic" id="install">
@@ -68,25 +68,31 @@
               <pre><code>hugo new site my-blog
 cd my-blog
 git init
-git submodule add https://github.com/Dana0000110/hugo-theme-Glitch_CT.git themes/GlitchCT
-git -C themes/GlitchCT checkout v0.1.0-beta.3</code></pre>
+git submodule add https://github.com/Dana0000110/hugo-theme-Glitch_CT.git themes/Glitch_CT
+git -C themes/Glitch_CT checkout v0.1.0-beta.4</code></pre>
             </div>
-            <p>没有 Git 时，从 <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/releases/tag/v0.1.0-beta.3">Releases</a> 下载主题安装包，解压到 <code>my-blog/themes/</code>，确认路径为 <code>my-blog/themes/GlitchCT/theme.toml</code>。可先在主题目录运行 <code>hugo server --source exampleSite --themesDir ../..</code>，单独看示例站。</p>
+            <p>没有 Git 时，从 <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/releases/tag/v0.1.0-beta.4">Releases</a> 下载主题安装包，解压到 <code>my-blog/themes/</code>，确认路径为 <code>my-blog/themes/Glitch_CT/theme.toml</code>。可先在主题目录运行 <code>hugo server --source exampleSite --themesDir ../..</code>，单独看示例站。</p>
+          </div>
+          <div class="topic" id="migration">
+            <h3><a href="#migration">旧站迁移到 Glitch_CT</a></h3>
+            <p>新站可跳过。迁移前备份站点配置和主题内的自定义文件。若目标目录已存在，先比对内容，避免覆盖。所有新安装都使用 <code>theme = "Glitch_CT"</code>，请保留大小写和下划线。</p>
+            <p><strong>Git</strong> 子模块在博客根目录执行 <code>git mv themes/GlitchCT themes/Glitch_CT</code>，核对 <code>.gitmodules</code> 中的路径。<strong>ZIP</strong> 用户把新目录放在旧目录旁，迁入自己的定制内容。同步修改站点的 theme 值，用 <code>hugo server -D</code> 验证后再提交或归档旧版。回退时同时恢复原目录和对应的配置值。</p>
+            <p><strong>npm</strong> 原安装可以沿用旧目录原地更新。要统一名称，备份定制内容后按下方步骤重装并修改脚本路径。显式别名会生成 <code>node_modules/Glitch_CT</code>。保留旧依赖直到新配置构建通过，确认无需使用后再移除旧的 <code>glitchct</code> 依赖。</p>
           </div>
           <div class="topic" id="npm">
             <h3><a href="#npm">可选 · 用 npm 跟随 GitHub 标签更新</a></h3>
             <p><strong>使用主题不需要 Node.js 或 npm。</strong> 用 Hugo Extended 配合 Git 或 ZIP 就能建站。想用一条命令更新时才选此方案，建议 Node.js 22 或以上并带 npm。无需全局安装工具或登录 npm。</p>
-            <p>在博客根目录操作。没有 <code>package.json</code> 时新建它，内容为 <code>{"private":true}</code>。保留已有文件，先确认尚未使用同名脚本和依赖。保留原来的 <code>themes/GlitchCT/</code>，记下原配置。</p>
+            <p>在博客根目录操作。没有 <code>package.json</code> 时新建它，内容为 <code>{"private":true}</code>。保留已有文件，先确认尚未使用同名脚本和依赖。保留原来的 <code>themes/Glitch_CT/</code>，记下原配置。</p>
             <div class="snippet" data-kind="shell">
               <div class="file"><span>终端 · 站点根目录</span></div>
-              <pre><code>npm install --save-dev --ignore-scripts https://codeload.github.com/Dana0000110/hugo-theme-Glitch_CT/tar.gz/refs/tags/v0.1.0-beta.3
-npm pkg set "scripts.theme:update=node node_modules/glitchct/scripts/update.mjs"</code></pre>
+              <pre><code>npm install --save-dev --ignore-scripts "Glitch_CT@https://codeload.github.com/Dana0000110/hugo-theme-Glitch_CT/tar.gz/refs/tags/v0.1.0-beta.4"
+npm pkg set "scripts.theme:update=node node_modules/Glitch_CT/scripts/update.mjs"</code></pre>
             </div>
-            <p>在站点配置的首个表头之前调整这两个键，保留其他设置。下面通用示例中的 <code>theme</code> 请跳过。<code>themesDir</code> 对所有主题生效，多主题站点建议继续用 Git。</p>
+            <p>在站点配置的首个表头之前调整这两个键，保留其他设置。下方通用示例使用同一个主题名，保留一处即可。<code>themesDir</code> 对所有主题生效，多主题站点建议继续用 Git。</p>
             <div class="snippet" data-kind="toml">
               <div class="file"><span>hugo.toml / config.toml</span></div>
               <pre><code>themesDir = 'node_modules'
-theme = 'glitchct'</code></pre>
+theme = 'Glitch_CT'</code></pre>
             </div>
             <p>运行 <code>hugo server -D</code> 预览。把 <code>package.json</code> 和 <code>package-lock.json</code> 一起纳入博客版本管理，忽略 <code>node_modules/</code>。换电脑或在 CI 构建时先运行 <code>npm ci --include=dev --ignore-scripts</code>，再运行 Hugo。</p>
           </div>
@@ -97,7 +103,7 @@ theme = 'glitchct'</code></pre>
               <div class="file"><span>hugo.toml</span></div>
               <pre><code>baseURL = 'https://example.org/blog/'
 title = 'Glitch_CT'
-theme = 'GlitchCT'
+theme = 'Glitch_CT'
 locale = 'zh-CN'
 hasCJKLanguage = true
 enableEmoji = true
@@ -111,7 +117,7 @@ mainSections = ['posts']
   lineNos = true</code></pre>
             </div>
             <p><code>baseURL</code> 包含部署子路径和结尾斜杠。<code>locale</code> 设置页面语言标记，界面切换只显示已有译文。<code>hasCJKLanguage</code> 影响中日韩字数及摘要，<code>enableEmoji</code> 可用 <code>:smile:</code>。只有 <code>theme</code> 是启用本主题必须添加的键。先试用时不必复制整份示例配置。</p>
-            <a class="more" href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/blob/v0.1.0-beta.3/exampleSite/hugo.toml">逐行注释的示例站配置 ↗</a>
+            <a class="more" href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/blob/v0.1.0-beta.4/exampleSite/hugo.toml">逐行注释的示例站配置 ↗</a>
           </div>
           <div class="topic" id="new">
             <h3><a href="#new">新建草稿与发布检查</a></h3>
@@ -572,28 +578,28 @@ One more cup?
             <p>如需回退，把下面的标签换成更新前的版本。此命令也可在 GitHub 标签查询限流时直接安装已知版本。</p>
             <div class="snippet" data-kind="shell">
               <div class="file"><span>终端 · 站点根目录</span></div>
-              <pre><code>npm run theme:update -- --to v0.1.0-beta.2</code></pre>
+              <pre><code>npm run theme:update -- --to v0.1.0-beta.3</code></pre>
             </div>
             <p>脚本只请求 npm 更换主题依赖。它不会还原博客仓库或替换你的配置、文章和静态文件。把定制放在站点的 <code>layouts/</code>、<code>assets/</code> 或 <code>static/</code>。npm 管理整个 <code>node_modules/</code>，可能清理其中的文件。</p>
             <p>每次脚本切换版本前，会把当前主题目录完整复制到用户主目录的 <code>.glitchct/backups/</code>。备份失败即停止。需手动取回直接改在依赖内的文件，旧副本由你自行清理。直接运行 npm install 或 ci 不会触发备份。</p>
-            <p>首个支持 npm 的版本为 v0.1.0-beta.2。要退回 <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/tree/v0.1.0-beta.1">beta.1</a>，保留或装回旧主题目录，仅将 <code>themesDir</code>、<code>theme</code> 恢复到接入前的值（通常删除新增的 themesDir 并改回 <code>theme = "GlitchCT"</code>）。</p>
+            <p>beta.2 和 beta.3 能在新别名下构建，但旧更新脚本只识别原目录。要回到 beta.4，先备份依赖内的修改，再重新执行<a href="#npm">上方 npm 安装命令</a>。beta.1 仅支持 Git 或 ZIP，恢复匹配的主题名并移除 npm 的 themesDir 设置。</p>
           </div>
           <div class="topic" id="upgrade">
             <h3><a href="#upgrade">换电脑、升级与回退</a></h3>
-            <p>ZIP 安装时，先备份旧主题与本地定制，再只替换 <code>themes/GlitchCT/</code>。用 Git 子模块的博客换电脑后，先在站点根目录执行第一行。其余命令固定到本手册对应的公开测试版。先用 <code>git status</code> 确认没有遗漏本地修改。</p>
+            <p>ZIP 安装时，先备份旧主题与本地定制，再只替换 <code>themes/Glitch_CT/</code>。用 Git 子模块的博客换电脑后，先在站点根目录执行第一行。其余命令固定到本手册对应的公开测试版。先用 <code>git status</code> 确认没有遗漏本地修改。</p>
             <div class="snippet" data-kind="shell">
               <div class="file"><span>终端 · 站点目录</span></div>
               <pre><code>git submodule update --init --recursive
-git -C themes/GlitchCT fetch --tags origin
-git -C themes/GlitchCT checkout v0.1.0-beta.3
+git -C themes/Glitch_CT fetch --tags origin
+git -C themes/Glitch_CT checkout v0.1.0-beta.4
 hugo server -D</code></pre>
             </div>
-            <p>升级前用 <code>git -C themes/GlitchCT rev-parse HEAD</code> 记下旧提交。换成目标标签预览，若需回退就 checkout 旧提交。验证满意后，在博客仓库记录子模块指针。<code>git submodule update --remote -- themes/GlitchCT</code> 会跟随远端分支，可能包含尚未打标签的改动。</p>
+            <p>升级前用 <code>git -C themes/Glitch_CT rev-parse HEAD</code> 记下旧提交。换成目标标签预览，若需回退就 checkout 旧提交。验证满意后，在博客仓库记录子模块指针。<code>git submodule update --remote -- themes/Glitch_CT</code> 会跟随远端分支，可能包含尚未打标签的改动。</p>
           </div>
         </section>
       </div>
     </div>
   </main>
-  <footer class="wrap">Glitch_CT &nbsp; v0.1.0-beta.3<a href="#top">返回顶部 ↑</a></footer>
+  <footer class="wrap">Glitch_CT &nbsp; v0.1.0-beta.4<a href="#top">返回顶部 ↑</a></footer>
 </body>
 </html>
